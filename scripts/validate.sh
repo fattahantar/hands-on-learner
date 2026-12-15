@@ -45,10 +45,10 @@ hits="$(search '0\.0\.0\.0' | grep -v 'validate.sh' || true)"
 [ -z "$hits" ] && pass "no 0.0.0.0 binds" || { fail "0.0.0.0 found:"; echo "$hits" | head -10; }
 
 hits=""
-for f in $(find "$ROOT" -type f \( -name 'compose*.y*ml' -o -name 'docker-compose*.y*ml' \) -not -path '*/.git/*' -not -path '*/.venv/*' 2>/dev/null); do
+while IFS= read -r f; do
   bad="$(grep -nE '^\s*-\s*"?[0-9]+:[0-9]+' "$f" | grep -v '127\.0\.0\.1' || true)"
   [ -n "$bad" ] && hits="$hits$f: $bad"$'\n'
-done
+done < <(find "$ROOT" -type f \( -name 'compose*.y*ml' -o -name 'docker-compose*.y*ml' \) -not -path '*/.git/*' -not -path '*/.venv/*' 2>/dev/null)
 [ -z "$hits" ] && pass "compose ports bound to 127.0.0.1" || { fail "compose ports not bound to 127.0.0.1:"; echo "$hits" | head -10; }
 
 # 5. Unpinned images.
@@ -69,9 +69,9 @@ hits="$(search 'curl[^|]*\s(-k|--insecure)\b|verify\s*=\s*False|\|\s*(sudo\s+)?(
 [ -z "$hits" ] && pass "no disabled TLS verification or pipe-to-shell" || { fail "unsafe download or TLS pattern:"; echo "$hits" | head -10; }
 
 # 8. Shell scripts have strict mode.
-for s in $(find "$ROOT" -type f -name '*.sh' -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*'); do
-  grep -q 'set -[a-z]*e[a-z]*u\|set -euo pipefail' "$s" || fail "script lacks 'set -euo pipefail': ${s#$ROOT/}"
-done
+while IFS= read -r s; do
+  grep -q 'set -[a-z]*e[a-z]*u\|set -euo pipefail' "$s" || fail "script lacks 'set -euo pipefail': ${s#"$ROOT"/}"
+done < <(find "$ROOT" -type f -name '*.sh' -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*')
 
 # 8b. Python must run in a virtualenv: no global, user or system-wide installs.
 hits="$(search '(sudo\s+(-H\s+)?pip3?\s+install|pip3?\s+install\s+(.*\s)?--user|--break-system-packages)' | grep -v 'validate.sh' | grep -v 'references/' || true)"

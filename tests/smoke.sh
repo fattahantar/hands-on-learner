@@ -69,6 +69,13 @@ sed -i.bak 's#^MODE="demo"#MODE="none"#' "$LAB/infra/setup.sh" "$LAB/infra/teard
 sed -i.bak 's#"demo" >/dev/null#"true" >/dev/null#' "$LAB/examples/01_demo/run.sh" && rm -f "$LAB"/examples/01_demo/*.bak
 chmod +x "$LAB"/infra/*.sh "$LAB"/examples/*/*.sh "$LAB"/tests/*.sh "$LAB"/ui/*.sh "$LAB"/ui/*.py
 
+step "shellcheck on the filled sample scripts (skipped if shellcheck is not installed)"
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck --severity=warning "$LAB"/infra/*.sh "$LAB"/examples/*/*.sh "$LAB"/tests/*.sh "$LAB"/ui/*.sh
+else
+  echo "shellcheck not installed, skipped"
+fi
+
 step "validator passes on the filled sample"
 bash "$SKILL/scripts/validate.sh" "$LAB"
 

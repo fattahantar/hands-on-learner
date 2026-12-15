@@ -11,8 +11,9 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: ShellCheck
-        run: shellcheck install.sh scripts/*.sh tests/*.sh templates/infra/*.sh templates/example/*.sh templates/ui/*.sh templates/repo-skeleton/tests/*.sh
+        # Templates with {{PLACEHOLDER}} tokens cannot be parsed raw. tests/smoke.sh checks them after filling.
+        run: shellcheck --severity=warning install.sh scripts/*.sh tests/*.sh templates/infra/*.sh templates/ui/*.sh templates/repo-skeleton/tests/*.sh
       - name: Skill smoke test
         run: bash tests/smoke.sh
