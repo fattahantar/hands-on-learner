@@ -93,6 +93,29 @@ if [ -n "$pyfiles" ]; then
   [ -z "$unpinned" ] && pass "requirements.txt fully pinned" || { fail "unpinned requirements:"; echo "$unpinned" | head -5; }
 fi
 
+# 8c. Version banner on every learning page, with an honest confidence value.
+banner_files="$ROOT/README.md $ROOT/docs/00_architecture.md $ROOT/docs/01_cheatsheet.md $ROOT/docs/SOURCES.md"
+for lab in "$ROOT"/examples/*/README.md; do [ -f "$lab" ] && banner_files="$banner_files $lab"; done
+missing=""
+for f in $banner_files; do
+  [ -f "$f" ] || continue
+  line="$(grep -m1 -E '^> \*\*Version:\*\*' "$f" || true)"
+  if [ -z "$line" ]; then
+    missing="$missing${f#$ROOT/}: no version banner"$'\n'
+  elif ! grep -qE '\*\*Confidence:\*\* (Verified|Partial|Unverified)( \||$)' <<<"$line"; then
+    missing="$missing${f#$ROOT/}: Confidence must be Verified, Partial or Unverified"$'\n'
+  elif grep -qE '\*\*Version:\*\* [^|]*(latest|TBD|\?\?)' <<<"$line"; then
+    missing="$missing${f#$ROOT/}: version must be exact (or 'unknown'), not 'latest'"$'\n'
+  fi
+done
+[ -z "$missing" ] && pass "version banner present with valid confidence" || { fail "version banner problems:"; echo "$missing" | head -10; }
+
+# Unverified material must say what is unverified.
+if grep -qlE '\*\*Confidence:\*\* (Unverified|Partial)' $banner_files 2>/dev/null; then
+  grep -qsE '(^|[^`])UNVERIFIED:|^\s*[-*|].*\bUNVERIFIED\b[^`]|^Not yet verified' "$ROOT/docs/SOURCES.md" "$ROOT/docs/01_cheatsheet.md" "$ROOT"/examples/*/README.md \
+    && pass "unverified material is marked" || fail "Confidence is Unverified/Partial but nothing is marked UNVERIFIED"
+fi
+
 # 9. Broken relative Markdown links.
 broken=""
 while IFS= read -r md; do

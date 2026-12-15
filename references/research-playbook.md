@@ -41,4 +41,4 @@ Write `docs/SOURCES.md`:
 
 - If a command, flag or field is not confirmed by a source, write `UNVERIFIED` next to it in the docs and mention it in the final summary.
 - If sources conflict, prefer the newer official source and note the conflict.
-- If you cannot reach the network, tell the learner and ask for docs or links instead of relying on memory.
+- If a search or fetch fails or returns too little, follow `research-fallback.md`: log it, try the other sources, then offer the learner alternatives. Never stop silently and never fill gaps from memory without marking them.

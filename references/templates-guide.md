@@ -44,6 +44,9 @@ Make `*.sh` files executable after copying.
 | `PREREQ_TOOL`, `PREREQ_VERSION`, `PREREQ_REASON` | Prerequisites table row |
 | `TERM`, `DEFINITION`, `SYMPTOM`, `CAUSE`, `FIX`, `COMMAND_PURPOSE` | Docs table rows |
 | `SOURCE_TOPIC`, `SOURCE_URL`, `DATE` | Row in `docs/SOURCES.md` |
+| `CONFIDENCE` | Exactly `Verified`, `Partial` or `Unverified` (see `research-fallback.md`) |
+| `SOURCE_TRIED`, `RESULT`, `FALLBACK_USED` | Row in the research log of `docs/SOURCES.md` |
+| `VERSION_FROM`, `VERSION_TO`, `WHAT_CHANGED`, `VERSION_CHECK_COMMAND` | Version differences and "How to verify" in the cheatsheet |
 
 Add or remove table rows and sections freely. The tokens are a guide, not a rigid schema.
 

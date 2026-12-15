@@ -1,5 +1,7 @@
 # Lab {{LAB_NUMBER}}: {{LAB_TITLE}}
 
+> **Version:** {{TECH_NAME}} {{TECH_VERSION}} | **Checked:** {{DATE}} | **Confidence:** {{CONFIDENCE}} | Newer or older releases may differ. See [SOURCES](../../docs/SOURCES.md).
+
 **Goal:** {{LAB_GOAL}}
 
 **Time:** {{MINUTES}} minutes. **Needs:** {{PREREQUISITE_LABS}}

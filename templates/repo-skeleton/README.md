@@ -1,6 +1,8 @@
 {{TECH_NAME}} Hands-On Lab
 ===========================
 
+> **Version:** {{TECH_NAME}} {{TECH_VERSION}} | **Checked:** {{DATE}} | **Confidence:** {{CONFIDENCE}} | Newer or older releases may differ. See [SOURCES](docs/SOURCES.md).
+
 > {{ONE_LINE_DESCRIPTION}}
 
 This is a hands-on learning repository for **{{TECH_NAME}}** (version `{{TECH_VERSION}}`), generated with the [hands-on-learner](https://github.com/fattahantar/hands-on-learner) skill. Level: **{{LEVEL}}**. Runtime: **{{RUNTIME}}**.

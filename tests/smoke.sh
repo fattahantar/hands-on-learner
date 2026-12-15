@@ -32,6 +32,11 @@ grep -q 'Beginner, Intermediate or Expert' "$SKILL/SKILL.md"
 grep -q 'references/learner-levels.md' "$SKILL/SKILL.md"
 for lvl in Beginner Intermediate Expert; do grep -q "$lvl" "$SKILL/references/learner-levels.md"; done
 
+step "SKILL.md handles failed research and states versions"
+grep -q 'references/research-fallback.md' "$SKILL/SKILL.md"
+grep -q 'Never crash on missing research' "$SKILL/SKILL.md"
+for word in Verified Partial Unverified 'No usable sources' 'version banner'; do grep -q "$word" "$SKILL/references/research-fallback.md"; done
+
 step "assemble a sample learning repo from templates"
 mkdir -p "$LAB/examples/01_demo" "$LAB/infra" "$LAB/ui"
 cp -R "$SKILL/templates/repo-skeleton/." "$LAB/"
@@ -50,7 +55,8 @@ fi
 step "fill placeholders with sample values"
 find "$LAB" -type f \( -name '*.md' -o -name '*.sh' -o -name '*.yaml' -o -name '*.json' -o -name '*.html' \) \
   -not -path '*/vendor/*' -print0 | while IFS= read -r -d '' f; do
-  sed -E -i.bak 's/\{\{[A-Z_]+\}\}/demo/g' "$f" && rm -f "$f.bak"
+  sed -E -i.bak -e 's/\{\{CONFIDENCE\}\}/Verified/g' -e 's/\{\{DATE\}\}/2026-01-01/g' -e 's/\{\{TECH_VERSION\}\}/1.0.0/g' \
+    -e 's/\{\{[A-Z_]+\}\}/demo/g' "$f" && rm -f "$f.bak"
 done
 # Make the sample compliant with the policy checks.
 sed -i.bak -E 's#image: demo:demo#image: demo/app:1.0.0#; s#"127\.0\.0\.1:demo:demo"#"127.0.0.1:8081:8081"#' "$LAB/infra/compose.yaml" && rm -f "$LAB/infra/compose.yaml.bak"
@@ -87,6 +93,22 @@ rm -f "$LAB/bad.md"
 bash "$LAB/infra/teardown.sh" >/dev/null
 [ ! -e "$LAB/.venv" ]
 rm -f "$LAB/requirements.txt" "$LAB/examples/01_demo/main.py"
+
+step "version banner: validator requires it, rejects bad confidence, and demands UNVERIFIED markers"
+sed -i.bak 's/\*\*Confidence:\*\* Verified/**Confidence:** Maybe/' "$LAB/docs/00_architecture.md" && rm -f "$LAB/docs/00_architecture.md.bak"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "validator should reject Confidence: Maybe"; exit 1; fi
+sed -i.bak 's/\*\*Confidence:\*\* Maybe/**Confidence:** Verified/' "$LAB/docs/00_architecture.md" && rm -f "$LAB/docs/00_architecture.md.bak"
+sed -i.bak '/^> \*\*Version:\*\*/d' "$LAB/docs/01_cheatsheet.md" && rm -f "$LAB/docs/01_cheatsheet.md.bak"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "validator should reject a missing banner"; exit 1; fi
+sed -i.bak '1a\
+\
+> **Version:** demo 1.0.0 | **Checked:** 2026-01-01 | **Confidence:** Verified | Newer or older releases may differ. See [SOURCES](SOURCES.md).' "$LAB/docs/01_cheatsheet.md" && rm -f "$LAB/docs/01_cheatsheet.md.bak"
+bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null
+sed -i.bak 's/\*\*Confidence:\*\* Verified/**Confidence:** Unverified/' "$LAB/docs/00_architecture.md" && rm -f "$LAB/docs/00_architecture.md.bak"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "Unverified without markers should fail"; exit 1; fi
+printf '\nUNVERIFIED: flag --x was not confirmed.\n' >> "$LAB/docs/SOURCES.md"
+bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null
+sed -i.bak 's/\*\*Confidence:\*\* Unverified/**Confidence:** Verified/' "$LAB/docs/00_architecture.md" && rm -f "$LAB/docs/00_architecture.md.bak"
 
 step "dashboard: build.py produces content.json"
 python3 "$LAB/ui/build.py"

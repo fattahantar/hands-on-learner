@@ -23,6 +23,8 @@ Key behaviours:
 - **You stay in control.** Nothing is created, installed or started until you confirm the plan. If you name a tool (for example "use kind"), it is used without asking again.
 - **Easiest path first.** The agent recommends the lightest setup that teaches the real concepts and explains the alternatives briefly.
 - **Grounded in sources.** Facts trace to `docs/SOURCES.md`. Anything unconfirmed is marked `UNVERIFIED`.
+- **Version-aware.** Every page starts with a banner naming the target version, the date it was checked, and a confidence of `Verified`, `Partial` or `Unverified`, because docs and releases change.
+- **Never crashes on missing research.** If search or fetch tools fail, the agent logs it, tries other sources and your machine's `--help`/`--version`, then offers choices: share docs, tell it your version, continue unverified, concepts only, or a related technology. See [`references/research-fallback.md`](references/research-fallback.md).
 - **Verified, not assumed.** Labs are only called working if they were run. The final report says what ran and what did not.
 - **Secure defaults.** Ports on `127.0.0.1`, pinned image tags, no hardcoded secrets, non-root containers, no `curl | sh`.
 
@@ -109,7 +111,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Status
 
-Iteration 1. The skill and templates are complete and covered by a smoke test. End-to-end runs against real technologies (first target: k8gb) are the next step, and findings will feed back into the playbooks.
+Iteration 1. The skill and templates are complete and covered by a smoke test. End-to-end runs against real technologies, and findings will feed back into the playbooks.
 
 ## License
 

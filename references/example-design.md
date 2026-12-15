@@ -26,6 +26,7 @@ examples/NN_name/
 
 ## README structure
 
+0. **Version banner** directly under the title (see `research-fallback.md`).
 1. **Goal**: one sentence.
 2. **Time and prerequisites**: minutes, and which earlier labs are needed.
 3. **Diagram**: a Mermaid diagram of the flow.

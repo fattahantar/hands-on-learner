@@ -31,6 +31,8 @@ Last updated: 2026-12-15. Use this file to resume work. Delete it or move it out
 - Dashboard uses vendored Mermaid, Marked and DOMPurify. They are downloaded by `templates/ui/fetch-vendor.sh` with pinned versions and SHA-512 checks, and git-ignored (not committed). Pins: mermaid 12.4.1, marked 18.4.2, dompurify 3.5.1.
 - Dashboard never executes commands. It only copies them.
 
+- Research failures never stop the run: fallback ladder, learner alternatives, and a version banner (`Verified`, `Partial`, `Unverified`) on every page, enforced by `scripts/validate.sh` (`references/research-fallback.md`).
+
 ## Not done / not verified
 
 - ShellCheck has not been run (not installed locally). CI will be its first run, so expect possible findings.

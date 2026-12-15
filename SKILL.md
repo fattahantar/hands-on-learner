@@ -12,10 +12,11 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 1. **Propose, then confirm.** Never create files, install software or start containers before the learner approves the plan (Step 2). Never skip a confirmation because "it is probably fine".
 2. **Easiest path first.** Recommend the simplest option that teaches the core ideas. Explain the trade-off of the others in one line each. If the user names a specific tool (for example "use kind" or "use podman"), use it without re-asking.
 3. **Ground everything in sources.** Use official docs, release notes and upstream repos, plus any links the user gives you. Record each source in `docs/SOURCES.md` with version and date. If you cannot verify a command, API field or version, mark it `UNVERIFIED` in the docs. Never invent flags or values.
-4. **Verify before claiming.** A lab is "working" only if you ran it and captured the real output. If you could not run something, say so plainly in the final summary.
-5. **Secure by default.** Read `references/security-checklist.md` before writing any infra, script or UI file.
-6. **Python always runs in a virtualenv.** When the labs use Python (no containers or cluster, or Python alongside them), create a project `.venv`, install pinned packages from `requirements.txt` into it only, and run every lab through it. Never `pip install` globally, with `--user`, with `sudo`, or with `--break-system-packages`. See `references/python-venv.md`.
-7. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
+4. **Never crash on missing research, and always show the version.** If search or fetch tools fail or return too little, do not stop and do not guess silently. Log the failure, try the fallback ladder, then offer the learner alternatives (share docs, give the version, continue Unverified, concepts only, a related technology). Every learning page carries a version banner with the target version, check date and confidence (`Verified`, `Partial`, `Unverified`). See `references/research-fallback.md`.
+5. **Verify before claiming.** A lab is "working" only if you ran it and captured the real output. If you could not run something, say so plainly in the final summary.
+6. **Secure by default.** Read `references/security-checklist.md` before writing any infra, script or UI file.
+7. **Python always runs in a virtualenv.** When the labs use Python (no containers or cluster, or Python alongside them), create a project `.venv`, install pinned packages from `requirements.txt` into it only, and run every lab through it. Never `pip install` globally, with `--user`, with `sudo`, or with `--break-system-packages`. See `references/python-venv.md`.
+8. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
 
 ## Workflow
 
@@ -23,6 +24,7 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 
 - Detect tooling without changing anything: `podman`, `docker`, `kind`, `minikube`, `kubectl`, `helm`, `python3`, `node`, plus available RAM/CPU if easy to get.
 - Research the topic following `references/research-playbook.md`: official docs, quickstart, latest stable version and its release date, supported local-run options, known prerequisites.
+- If any search or fetch fails, follow `references/research-fallback.md`. Pick the research mode (Verified, Partial or Unverified) and the target version now.
 - Decide what the technology actually needs. Many topics need no cluster or containers at all (a CLI or library is enough).
 
 ### Step 2: Ask the level, then present options and get confirmation
@@ -33,6 +35,7 @@ Then present a short plan and ask the learner to confirm or change it. Use `ask_
 
 | Decision | Offer |
 |---|---|
+| Target version and research mode | The version the labs target, the check date, and Verified, Partial or Unverified. If research was limited, say what is missing and offer the alternatives from `references/research-fallback.md` |
 | Level | The level already chosen, shown so it can be corrected |
 | Runtime | Only options that fit the tech and are detected locally, for example: none (CLI/library only), Podman or Docker Compose, Kind, Minikube, existing cluster. Recommend the lightest one that works. |
 | Install | Install locally now, or generate files only and let the learner run them |
@@ -49,9 +52,10 @@ Wait for the answer. Apply their changes, then continue. See `references/infra-p
 
 ### Step 4: Write the knowledge docs
 
+- Put the version banner under the title of every page you write (see `references/research-fallback.md`).
 - `docs/00_architecture.md`: concepts, components, data flow, a Mermaid diagram, glossary.
 - `docs/01_cheatsheet.md`: key commands, config template, common errors.
-- `docs/SOURCES.md`: every source with URL, version and retrieval date.
+- `docs/SOURCES.md`: every source with URL, version and retrieval date, plus a research log of what failed and what was used instead.
 
 ### Step 5: Infrastructure (only if confirmed)
 
@@ -87,6 +91,7 @@ Create `examples/NN_topic/` from `templates/example/`. Follow `references/exampl
 | File | Use it for |
 |---|---|
 | `references/research-playbook.md` | Source priority, version pinning, recording sources |
+| `references/research-fallback.md` | Failed searches, low-data modes, alternatives, version banner |
 | `references/infra-playbook.md` | Choosing and configuring Podman/Docker/Kind/Minikube |
 | `references/python-venv.md` | Virtualenv rules for Python labs |
 | `references/learner-levels.md` | Asking the level and adapting labs, docs and challenges to it |
