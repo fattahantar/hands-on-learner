@@ -1,0 +1,29 @@
+# Template for Podman or Docker Compose. Replace the {{...}} tokens.
+# Rules: pinned image tag, ports on 127.0.0.1 only, non-root, dropped capabilities.
+name: {{PROJECT_NAME}}
+
+services:
+  {{SERVICE_NAME}}:
+    image: {{IMAGE}}:{{IMAGE_TAG}}        # never use "latest"
+    user: "{{UID_GID}}"                   # non-root user supported by the image
+    ports:
+      - "127.0.0.1:{{HOST_PORT}}:{{CONTAINER_PORT}}"
+    environment:
+      SERVICE_PASSWORD: ${SERVICE_PASSWORD}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - {{SERVICE_NAME}}-data:{{DATA_PATH}}
+    healthcheck:
+      test: ["CMD", "{{HEALTH_CMD}}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  {{SERVICE_NAME}}-data:

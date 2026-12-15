@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TECH_NAME}} Learning Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="menu" aria-label="Toggle navigation">Menu</button>
+    <h1>{{TECH_NAME}} Learning Lab</h1>
+    <span id="progress-summary"></span>
+  </header>
+  <div class="layout">
+    <nav id="nav" aria-label="Lessons"></nav>
+    <main>
+      <section id="services" aria-label="Local services"></section>
+      <article id="content"><p>Loading...</p></article>
+    </main>
+  </div>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/mermaid.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

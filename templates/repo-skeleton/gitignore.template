@@ -1,0 +1,15 @@
+# Environment files
+.env
+*.pem
+*.key
+kubeconfig*
+
+# Dashboard build output and downloaded third-party assets
+ui/content.json
+ui/vendor/*.js
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+__pycache__/

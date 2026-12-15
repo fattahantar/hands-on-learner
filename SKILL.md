@@ -1,0 +1,89 @@
+---
+name: hands-on-learner
+description: Use when the user wants to learn a new technology, framework, tool, database, API or architecture by doing. Researches official docs, proposes learning options for the user to confirm, scaffolds a learning repo, optionally installs the tech locally (Podman/Docker/Kind/Minikube), builds progressive runnable labs with READMEs and Mermaid diagrams, and generates a local learning dashboard.
+---
+
+# Hands-On Learner
+
+Turn any technology into a verified, hands-on learning lab. The learner stays in control: you propose, they confirm, then you build.
+
+## Operating rules (always apply)
+
+1. **Propose, then confirm.** Never create files, install software or start containers before the learner approves the plan (Step 2). Never skip a confirmation because "it is probably fine".
+2. **Easiest path first.** Recommend the simplest option that teaches the core ideas. Explain the trade-off of the others in one line each. If the user names a specific tool (for example "use kind" or "use podman"), use it without re-asking.
+3. **Ground everything in sources.** Use official docs, release notes and upstream repos, plus any links the user gives you. Record each source in `docs/SOURCES.md` with version and date. If you cannot verify a command, API field or version, mark it `UNVERIFIED` in the docs. Never invent flags or values.
+4. **Verify before claiming.** A lab is "working" only if you ran it and captured the real output. If you could not run something, say so plainly in the final summary.
+5. **Secure by default.** Read `references/security-checklist.md` before writing any infra, script or UI file.
+6. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
+
+## Workflow
+
+### Step 1: Discover (read-only)
+
+- Detect tooling without changing anything: `podman`, `docker`, `kind`, `minikube`, `kubectl`, `helm`, `python3`, `node`, plus available RAM/CPU if easy to get.
+- Research the topic following `references/research-playbook.md`: official docs, quickstart, latest stable version and its release date, supported local-run options, known prerequisites.
+- Decide what the technology actually needs. Many topics need no cluster or containers at all (a CLI or library is enough).
+
+### Step 2: Present options and get confirmation
+
+Present a short plan and ask the learner to confirm or change it. Use `ask_followup_question` (or equivalent) when available. Cover all of these, marking your recommended choice and why:
+
+| Decision | Offer |
+|---|---|
+| Level | Beginner / Intermediate / Advanced |
+| Runtime | Only options that fit the tech and are detected locally, for example: none (CLI/library only), Podman or Docker Compose, Kind, Minikube, existing cluster. Recommend the lightest one that works. |
+| Install | Install locally now, or generate files only and let the learner run them |
+| Language / SDK | Only if several are supported |
+| Lab outline | 4 to 6 lab titles with one line each |
+| Location | Directory name, default `learning-<tech>/` |
+
+Wait for the answer. Apply their changes, then continue. See `references/infra-playbook.md` for how to choose the recommended runtime.
+
+### Step 3: Scaffold the repository
+
+- Create `learning-<tech>/` by copying `templates/repo-skeleton/` and filling `{{PLACEHOLDER}}` tokens (see `references/templates-guide.md`).
+- Run `git init` in the new repo and make an initial commit only if the learner agreed.
+
+### Step 4: Write the knowledge docs
+
+- `docs/00_architecture.md`: concepts, components, data flow, a Mermaid diagram, glossary.
+- `docs/01_cheatsheet.md`: key commands, config template, common errors.
+- `docs/SOURCES.md`: every source with URL, version and retrieval date.
+
+### Step 5: Infrastructure (only if confirmed)
+
+- Copy and fill `templates/infra/` for the chosen runtime.
+- Pin image tags and chart versions to what you verified in research.
+- If asked to install now: run prerequisite checks, run `infra/setup.sh`, wait for health, and capture the output. If it fails, diagnose and fix, or report clearly.
+- Always provide `infra/teardown.sh`.
+
+### Step 6: Build progressive labs
+
+Create `examples/NN_topic/` from `templates/example/`. Follow `references/example-design.md`: each lab has a goal, a diagram, a `run.sh`, expected output captured from a real run, and a "Try this" challenge. Each lab builds on the previous one.
+
+### Step 7: Docs and dashboard
+
+- Root `README.md` with prerequisites, architecture diagram, curriculum table and a 3-step quickstart.
+- A `README.md` in every directory that contains something a learner needs to understand (`infra/`, `docs/`, `tests/`, each lab).
+- Copy `templates/ui/` to `ui/`, run `ui/fetch-vendor.sh` to download the pinned Mermaid and Marked files, then `python3 ui/build.py` to generate `ui/content.json` from the repo. Do not hand-write per-lab HTML.
+
+### Step 8: Validate and report
+
+- Run `scripts/validate.sh <learning-repo>` from this skill. Fix every failure.
+- Run each lab's `run.sh` where the runtime is available.
+- Report to the learner:
+  - what was created (short tree),
+  - what ran and what did not,
+  - how to start the dashboard: `python3 ui/serve.py`,
+  - how to tear everything down,
+  - the suggested first lab.
+
+## Reference files (load only when needed)
+
+| File | Use it for |
+|---|---|
+| `references/research-playbook.md` | Source priority, version pinning, recording sources |
+| `references/infra-playbook.md` | Choosing and configuring Podman/Docker/Kind/Minikube |
+| `references/example-design.md` | Lab structure and curriculum rules |
+| `references/security-checklist.md` | Mandatory security rules for generated content |
+| `references/templates-guide.md` | Every template file and placeholder |

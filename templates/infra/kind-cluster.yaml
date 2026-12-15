@@ -1,0 +1,13 @@
+# Template for a single-node kind cluster. Replace the {{...}} tokens.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: {{CLUSTER_NAME}}
+nodes:
+  - role: control-plane
+    image: kindest/node:{{KIND_NODE_VERSION}}   # pin to a version listed in the kind release notes
+    extraPortMappings:
+      - containerPort: {{NODE_PORT}}
+        hostPort: {{HOST_PORT}}
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+# For multi-cluster labs, create one file per cluster and give each a unique name and host ports.

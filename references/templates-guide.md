@@ -1,0 +1,55 @@
+# Templates Guide
+
+All templates live in `templates/`. Copy them into the learning repo, replace every `{{TOKEN}}`, and delete anything the chosen runtime does not need. No `{{...}}` token may remain in the final repo (`scripts/validate.sh` checks this).
+
+## Copy map
+
+| From (skill) | To (learning repo) |
+|---|---|
+| `templates/repo-skeleton/README.md` | `README.md` |
+| `templates/repo-skeleton/gitignore.template` | `.gitignore` |
+| `templates/repo-skeleton/docs/*` | `docs/` |
+| `templates/repo-skeleton/tests/*` | `tests/` |
+| `templates/infra/*` (including `.env.example`) | `infra/` |
+| `templates/example/*` | `examples/NN_name/` (once per lab) |
+| `templates/ui/*` | `ui/` |
+
+Make `*.sh` files executable after copying.
+
+## Placeholders
+
+| Token | Meaning |
+|---|---|
+| `TECH_NAME` | Display name of the technology |
+| `TECH_VERSION` | Exact version verified in research |
+| `ONE_LINE_DESCRIPTION` | What the technology is, in one sentence |
+| `LEVEL` | Beginner, Intermediate or Advanced |
+| `RUNTIME` | Human-readable runtime, for example "Podman Compose" or "kind" |
+| `RUNTIME_MODE` | `compose`, `kind` or `none` (used in `setup.sh` and `teardown.sh`) |
+| `RESOURCES` | Expected RAM, CPU and disk |
+| `CLUSTER_NAME` | Dedicated kind cluster name. Use a unique, lab-specific name |
+| `KIND_NODE_VERSION` | `kindest/node` tag matching your kind release |
+| `PROJECT_NAME`, `SERVICE_NAME` | Compose project and service names |
+| `IMAGE`, `IMAGE_TAG` | Container image and pinned tag |
+| `UID_GID` | Non-root `uid:gid` the image supports |
+| `HOST_PORT`, `CONTAINER_PORT`, `NODE_PORT` | Port numbers. Host ports are bound to 127.0.0.1 |
+| `DATA_PATH`, `HEALTH_CMD`, `HEALTH_URL` | Data directory, container health command, URL polled by `setup.sh` |
+| `SERVICE_URLS_HINT` | Text printed at the end of setup |
+| `LAB_NUMBER`, `LAB_TITLE`, `LAB_SLUG`, `LAB_GOAL` | Lab identity |
+| `MINUTES`, `PREREQUISITE_LABS` | Lab time and dependencies |
+| `STEP_ONE`, `STEP_TWO`, `STEP_DESCRIPTION`, `WHY`, `COMMAND`, `WHY_THIS_STEP` | Lab walkthrough content |
+| `REQUIRED_TOOL`, `VERIFY_COMMAND` | Used in `run.sh` and `verify.sh` |
+| `CHALLENGE_ONE`, `CHALLENGE_TWO`, `CLEANUP` | Lab README sections |
+| `PREREQ_TOOL`, `PREREQ_VERSION`, `PREREQ_REASON` | Prerequisites table row |
+| `TERM`, `DEFINITION`, `SYMPTOM`, `CAUSE`, `FIX`, `COMMAND_PURPOSE` | Docs table rows |
+| `SOURCE_TOPIC`, `SOURCE_URL`, `DATE` | Row in `docs/SOURCES.md` |
+
+Add or remove table rows and sections freely. The tokens are a guide, not a rigid schema.
+
+## Dashboard assets
+
+`ui/fetch-vendor.sh` downloads Mermaid, Marked and DOMPurify from the npm registry at pinned versions and checks the SHA-512 integrity of each tarball. To upgrade, update the version and the integrity value (`npm view <pkg>@<version> dist.integrity`) together.
+
+## Multi-cluster labs
+
+If the topic needs more than one cluster, copy `kind-cluster.yaml` once per cluster (`kind-cluster-1.yaml`, ...), give each a unique name and host ports, and extend `setup.sh` and `teardown.sh` with a loop. State the combined RAM requirement in the plan.

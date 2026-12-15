@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Smoke test for the skill itself.
+# Builds a throwaway learning repo from the templates, fills the placeholders with
+# sample values, then checks that the validator and dashboard behave.
+set -euo pipefail
+
+SKILL="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORK="$(mktemp -d)"
+SERVER_PID=""
+cleanup() {
+  if [ -n "$SERVER_PID" ]; then kill "$SERVER_PID" 2>/dev/null || true; wait "$SERVER_PID" 2>/dev/null || true; fi
+  rm -rf "$WORK"
+}
+trap cleanup EXIT
+
+LAB="$WORK/learning-demo"
+step() { echo "== $1"; }
+
+step "frontmatter of SKILL.md"
+head -1 "$SKILL/SKILL.md" | grep -qx -- '---'
+grep -q '^name: hands-on-learner$' "$SKILL/SKILL.md"
+grep -q '^description: ' "$SKILL/SKILL.md"
+
+step "every reference file named in SKILL.md exists"
+for ref in $(grep -oE 'references/[a-z-]+\.md' "$SKILL/SKILL.md" | sort -u); do
+  [ -f "$SKILL/$ref" ] || { echo "missing $ref"; exit 1; }
+done
+
+step "assemble a sample learning repo from templates"
+mkdir -p "$LAB/examples/01_demo" "$LAB/infra" "$LAB/ui"
+cp -R "$SKILL/templates/repo-skeleton/." "$LAB/"
+mv "$LAB/gitignore.template" "$LAB/.gitignore"
+cp "$SKILL/templates/infra/README.md" "$SKILL/templates/infra/setup.sh" "$SKILL/templates/infra/teardown.sh" \
+   "$SKILL/templates/infra/compose.yaml" "$SKILL/templates/infra/.env.example" "$LAB/infra/"
+cp "$SKILL/templates/example/"* "$LAB/examples/01_demo/"
+cp "$SKILL/templates/ui/"*.py "$SKILL/templates/ui/"*.sh "$SKILL/templates/ui/"*.html \
+   "$SKILL/templates/ui/"*.js "$SKILL/templates/ui/"*.css "$SKILL/templates/ui/"*.json "$SKILL/templates/ui/README.md" "$LAB/ui/"
+
+step "validator reports unfilled placeholders on a raw template copy"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then
+  echo "validator should have failed on raw templates"; exit 1
+fi
+
+step "fill placeholders with sample values"
+find "$LAB" -type f \( -name '*.md' -o -name '*.sh' -o -name '*.yaml' -o -name '*.json' -o -name '*.html' \) \
+  -not -path '*/vendor/*' -print0 | while IFS= read -r -d '' f; do
+  sed -E -i.bak 's/\{\{[A-Z_]+\}\}/demo/g' "$f" && rm -f "$f.bak"
+done
+# Make the sample compliant with the policy checks.
+sed -i.bak -E 's#image: demo:demo#image: demo/app:1.0.0#; s#"127\.0\.0\.1:demo:demo"#"127.0.0.1:8081:8081"#' "$LAB/infra/compose.yaml" && rm -f "$LAB/infra/compose.yaml.bak"
+sed -i.bak 's#^MODE="demo"#MODE="none"#' "$LAB/infra/setup.sh" "$LAB/infra/teardown.sh" && rm -f "$LAB"/infra/*.bak
+sed -i.bak 's#"demo" >/dev/null#"true" >/dev/null#' "$LAB/examples/01_demo/run.sh" && rm -f "$LAB"/examples/01_demo/*.bak
+chmod +x "$LAB"/infra/*.sh "$LAB"/examples/*/*.sh "$LAB"/tests/*.sh "$LAB"/ui/*.sh "$LAB"/ui/*.py
+
+step "validator passes on the filled sample"
+bash "$SKILL/scripts/validate.sh" "$LAB"
+
+step "validator catches a 0.0.0.0 bind"
+printf 'host: 0.0.0.0\n' > "$LAB/bad.yaml"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "should have failed"; exit 1; fi
+rm -f "$LAB/bad.yaml"
+
+step "dashboard: build.py produces content.json"
+python3 "$LAB/ui/build.py"
+python3 -c "import json,sys; d=json.load(open('$LAB/ui/content.json')); assert len(d['pages'])>=3, d"
+
+step "dashboard: server binds to 127.0.0.1, serves allowlist, rejects traversal"
+python3 "$LAB/ui/serve.py" >"$WORK/server.log" 2>&1 &
+SERVER_PID=$!
+url=""
+for _ in $(seq 1 20); do
+  url="$(grep -oE 'http://127\.0\.0\.1:[0-9]+' "$WORK/server.log" | head -1 || true)"
+  [ -n "$url" ] && break
+  sleep 0.3
+done
+[ -n "$url" ] || { cat "$WORK/server.log"; echo "server did not start"; exit 1; }
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$url/")" = "200" ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$url/content.json")" = "200" ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' --path-as-is "$url/../serve.py")" = "404" ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$url/serve.py")" = "404" ]
+curl -sI "$url/" | grep -qi '^content-security-policy:'
+
+step "dashboard: JavaScript syntax"
+if command -v node >/dev/null 2>&1; then node --check "$LAB/ui/app.js"; else echo "node not installed, skipped"; fi
+
+step "installer help works"
+bash "$SKILL/install.sh" --help >/dev/null
+
+echo
+echo "All skill smoke tests passed."

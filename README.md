@@ -1,0 +1,101 @@
+# hands-on-learner
+
+An agent skill that turns any technology into a hands-on learning lab. You say what you want to learn. The agent researches the official docs, **proposes options for you to confirm**, then builds a repository with runnable labs, optional local infrastructure, documentation with diagrams, and a local learning dashboard.
+
+Works with **IBM Bob** and **Claude Code**.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[You: I want to learn X] --> B[Discover<br/>detect tools, read docs]
+    B --> C[Propose options<br/>runtime, level, labs]
+    C -->|you confirm| D[Scaffold repo]
+    D --> E[Docs + diagrams]
+    E --> F[Infra<br/>Podman / Docker / kind / none]
+    F --> G[Progressive labs]
+    G --> H[Dashboard]
+    H --> I[Validate and report]
+```
+
+Key behaviours:
+
+- **You stay in control.** Nothing is created, installed or started until you confirm the plan. If you name a tool (for example "use kind"), it is used without asking again.
+- **Easiest path first.** The agent recommends the lightest setup that teaches the real concepts and explains the alternatives briefly.
+- **Grounded in sources.** Facts trace to `docs/SOURCES.md`. Anything unconfirmed is marked `UNVERIFIED`.
+- **Verified, not assumed.** Labs are only called working if they were run. The final report says what ran and what did not.
+- **Secure defaults.** Ports on `127.0.0.1`, pinned image tags, no hardcoded secrets, non-root containers, no `curl | sh`.
+
+## Install
+
+```bash
+git clone https://github.com/fattahantar/hands-on-learner.git
+cd hands-on-learner
+./install.sh --all          # IBM Bob and Claude Code, global
+```
+
+Other options:
+
+| Flag | Installs to |
+|---|---|
+| `--bob` | `~/.bob/skills/hands-on-learner` |
+| `--claude` | `~/.claude/skills/hands-on-learner` |
+| `--workspace-bob` | `./.bob/skills/hands-on-learner` |
+| `--workspace-claude` | `./.claude/skills/hands-on-learner` |
+
+Start a new session after installing.
+
+## Use it
+
+Ask in plain language:
+
+- "Help me learn k8gb (https://www.k8gb.io) with a local lab."
+- "I want to learn Temporal. Use Podman."
+- "Teach me Milvus, beginner level, Python."
+
+You can also share doc links, and the agent will read them first. The agent then shows a short plan covering level, runtime, install-now versus files-only, and the lab outline. Reply to confirm or change it.
+
+## What gets generated
+
+```text
+learning-<tech>/
+├── README.md              # curriculum, prerequisites, quickstart
+├── docs/                  # architecture, cheatsheet, SOURCES.md
+├── infra/                 # compose.yaml or kind config, setup.sh, teardown.sh
+├── examples/NN_topic/     # README.md, run.sh, verify.sh per lab
+├── tests/                 # smoke.sh runs every lab's verify.sh
+└── ui/                    # local dashboard (Markdown, Mermaid, progress, service status)
+```
+
+Open the dashboard:
+
+```bash
+./ui/fetch-vendor.sh && python3 ui/build.py && python3 ui/serve.py
+```
+
+## Repository contents
+
+| Path | Purpose |
+|---|---|
+| [`SKILL.md`](SKILL.md) | The agent protocol (kept short) |
+| [`references/`](references/) | Playbooks loaded on demand: research, infra, lab design, security, templates |
+| [`templates/`](templates/) | Files the agent copies and fills in |
+| [`scripts/validate.sh`](scripts/validate.sh) | Checks a generated repo (placeholders, binds, pins, secrets, links) |
+| [`tests/smoke.sh`](tests/smoke.sh) | Tests the skill itself |
+| [`install.sh`](install.sh) | Installer for Bob and Claude Code |
+
+## Develop
+
+```bash
+bash tests/smoke.sh
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Status
+
+Iteration 1. The skill and templates are complete and covered by a smoke test. End-to-end runs against real technologies (first target: k8gb) are the next step, and findings will feed back into the playbooks.
+
+## License
+
+[Apache 2.0](LICENSE)

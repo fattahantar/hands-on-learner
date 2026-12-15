@@ -1,0 +1,49 @@
+# Lab {{LAB_NUMBER}}: {{LAB_TITLE}}
+
+**Goal:** {{LAB_GOAL}}
+
+**Time:** {{MINUTES}} minutes. **Needs:** {{PREREQUISITE_LABS}}
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[You run run.sh] --> B[{{STEP_ONE}}]
+    B --> C[{{STEP_TWO}}]
+```
+
+## Steps
+
+1. {{STEP_DESCRIPTION}}
+
+   ```bash
+   {{COMMAND}}
+   ```
+
+   Why: {{WHY}}
+
+## Run it
+
+```bash
+./run.sh
+```
+
+## Expected output
+
+```text
+Paste the real output from a verified run here.
+If you have not run it, write: Not yet verified.
+```
+
+## What happened
+
+Explain the output in plain language.
+
+## Try this
+
+1. {{CHALLENGE_ONE}}
+2. {{CHALLENGE_TWO}}
+
+## Clean up
+
+{{CLEANUP}}

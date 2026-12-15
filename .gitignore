@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets - never commit
+.env
+*.pem
+*.key
+kubeconfig*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded third-party assets (fetched by templates/ui/fetch-vendor.sh)
+templates/ui/vendor/*.js
