@@ -2,7 +2,7 @@
 
 An agent skill that turns any technology into a hands-on learning lab. You say what you want to learn. The agent researches the official docs, **proposes options for you to confirm**, then builds a repository with runnable labs, optional local infrastructure, documentation with diagrams, and a local learning dashboard.
 
-Works with **IBM Bob** and **Claude Code**.
+Works with **IBM Bob**, **Claude Code**, **Codex** and **Hermes Agent**.
 
 ## How it works
 
@@ -31,7 +31,7 @@ Key behaviours:
 ```bash
 git clone https://github.com/fattahantar/hands-on-learner.git
 cd hands-on-learner
-./install.sh --all          # IBM Bob and Claude Code, global
+./install.sh --all          # IBM Bob, Claude Code, Codex and Hermes, global
 ```
 
 Other options:
@@ -40,8 +40,15 @@ Other options:
 |---|---|
 | `--bob` | `~/.bob/skills/hands-on-learner` |
 | `--claude` | `~/.claude/skills/hands-on-learner` |
+| `--codex` | `~/.agents/skills/hands-on-learner` |
+| `--hermes` | `~/.hermes/skills/hands-on-learner` |
 | `--workspace-bob` | `./.bob/skills/hands-on-learner` |
 | `--workspace-claude` | `./.claude/skills/hands-on-learner` |
+| `--workspace-codex` | `./.agents/skills/hands-on-learner` |
+
+Hermes only has a global skills directory, so there is no `--workspace-hermes`. You can combine flags, for example `./install.sh --bob --codex`.
+
+Manual install for any agent: copy `SKILL.md`, `references/`, `templates/`, `scripts/` and `LICENSE` into a `hands-on-learner/` folder inside that agent's skills directory.
 
 Start a new session after installing.
 
@@ -90,7 +97,7 @@ Open the dashboard:
 | [`templates/`](templates/) | Files the agent copies and fills in |
 | [`scripts/validate.sh`](scripts/validate.sh) | Checks a generated repo (placeholders, binds, pins, secrets, links) |
 | [`tests/smoke.sh`](tests/smoke.sh) | Tests the skill itself |
-| [`install.sh`](install.sh) | Installer for Bob and Claude Code |
+| [`install.sh`](install.sh) | Installer for Bob, Claude Code, Codex and Hermes |
 
 ## Develop
 

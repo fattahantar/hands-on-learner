@@ -26,7 +26,7 @@ Last updated: 2026-12-15. Use this file to resume work. Delete it or move it out
 ## Decisions made
 
 - Name `hands-on-learner`, license Apache-2.0.
-- Targets: IBM Bob and Claude Code only for now.
+- Targets: IBM Bob, Claude Code, Codex (`~/.agents/skills`) and Hermes (`~/.hermes/skills`, global only). Paths taken from the Codex and Hermes docs. The installer was not run against real Codex or Hermes installs.
 - The agent proposes options and the learner confirms before anything is created or installed. A tool the user names explicitly (kind, podman) is used without re-asking.
 - Dashboard uses vendored Mermaid, Marked and DOMPurify. They are downloaded by `templates/ui/fetch-vendor.sh` with pinned versions and SHA-512 checks, and git-ignored (not committed). Pins: mermaid 12.4.1, marked 18.4.2, dompurify 3.5.1.
 - Dashboard never executes commands. It only copies them.

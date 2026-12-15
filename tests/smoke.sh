@@ -111,7 +111,18 @@ curl -sI "$url/" | grep -qi '^content-security-policy:'
 step "dashboard: JavaScript syntax"
 if command -v node >/dev/null 2>&1; then node --check "$LAB/ui/app.js"; else echo "node not installed, skipped"; fi
 
-step "installer help works"
+step "installer: every agent lands in the right directory (temporary HOME, nothing real is touched)"
+FAKE_HOME="$WORK/home"
+mkdir -p "$FAKE_HOME" "$WORK/ws"
+HOME="$FAKE_HOME" bash "$SKILL/install.sh" --all >/dev/null
+for dir in .bob/skills .claude/skills .agents/skills .hermes/skills; do
+  t="$FAKE_HOME/$dir/hands-on-learner"
+  [ -f "$t/SKILL.md" ] && [ -d "$t/references" ] && [ -d "$t/templates" ] && [ -x "$t/scripts/validate.sh" ] \
+    || { echo "install incomplete in $dir"; exit 1; }
+done
+(cd "$WORK/ws" && HOME="$FAKE_HOME" bash "$SKILL/install.sh" --workspace-codex >/dev/null)
+[ -f "$WORK/ws/.agents/skills/hands-on-learner/SKILL.md" ]
+if HOME="$FAKE_HOME" bash "$SKILL/install.sh" --workspace-hermes >/dev/null 2>&1; then echo "--workspace-hermes should not exist"; exit 1; fi
 bash "$SKILL/install.sh" --help >/dev/null
 
 echo
