@@ -23,7 +23,7 @@ Make `*.sh` files executable after copying.
 | `TECH_NAME` | Display name of the technology |
 | `TECH_VERSION` | Exact version verified in research |
 | `ONE_LINE_DESCRIPTION` | What the technology is, in one sentence |
-| `LEVEL` | Beginner, Intermediate or Advanced |
+| `LEVEL` | Beginner, Intermediate or Expert |
 | `RUNTIME` | Human-readable runtime, for example "Podman Compose" or "kind" |
 | `RUNTIME_MODE` | `compose`, `kind` or `none` (used in `setup.sh` and `teardown.sh`) |
 | `RESOURCES` | Expected RAM, CPU and disk |

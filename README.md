@@ -53,7 +53,15 @@ Ask in plain language:
 - "I want to learn Temporal. Use Podman."
 - "Teach me Milvus, beginner level, Python."
 
-You can also share doc links, and the agent will read them first. The agent then shows a short plan covering level, runtime, install-now versus files-only, and the lab outline. Reply to confirm or change it.
+You can also share doc links, and the agent will read them first. The agent asks how well you know the topic (**Beginner, Intermediate or Expert**) and which prerequisites you already have. It then shows a short plan covering runtime, install-now versus files-only, and the lab outline. Reply to confirm or change it.
+
+The level shapes the labs:
+
+| | Beginner | Intermediate | Expert |
+|---|---|---|---|
+| Labs | 5 to 6 small steps | 4 to 5, skips hello-world | 3 to 4, deeper |
+| Guidance | Every term and command explained, hints included | Explains non-obvious choices | Goals and constraints, a verify script, a separate solution |
+| Failure labs | One simple break-and-fix | Several common failures | Realistic outages and scale or timing issues |
 
 ## What gets generated
 
@@ -78,7 +86,7 @@ Open the dashboard:
 | Path | Purpose |
 |---|---|
 | [`SKILL.md`](SKILL.md) | The agent protocol (kept short) |
-| [`references/`](references/) | Playbooks loaded on demand: research, infra, lab design, security, templates |
+| [`references/`](references/) | Playbooks loaded on demand: research, infra, learner levels, lab design, security, templates |
 | [`templates/`](templates/) | Files the agent copies and fills in |
 | [`scripts/validate.sh`](scripts/validate.sh) | Checks a generated repo (placeholders, binds, pins, secrets, links) |
 | [`tests/smoke.sh`](tests/smoke.sh) | Tests the skill itself |

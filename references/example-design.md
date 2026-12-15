@@ -2,7 +2,7 @@
 
 ## Curriculum shape
 
-Plan 4 to 6 labs. Each one adds exactly one new idea on top of the previous lab.
+Lab count and depth depend on the learner's level (see `learner-levels.md`). Each lab adds exactly one new idea on top of the previous lab. The shape below is the Beginner and Intermediate default. Expert curricula are shorter and start from a working baseline.
 
 | Lab | Purpose |
 |---|---|
@@ -12,7 +12,7 @@ Plan 4 to 6 labs. Each one adds exactly one new idea on top of the previous lab.
 | `04_*` failure and recovery | Break something on purpose and watch the system react. This is where understanding sticks. |
 | `05_*` optional advanced | Tuning, scaling, observability, or security. |
 
-Adjust the outline to the learner's level and the technology. Do not force a database or message queue into topics that do not need one.
+Adjust the outline to the technology. Do not force a database or message queue into topics that do not need one.
 
 ## Required files per lab
 

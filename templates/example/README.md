@@ -44,6 +44,11 @@ Explain the output in plain language.
 1. {{CHALLENGE_ONE}}
 2. {{CHALLENGE_TWO}}
 
+## Hints
+
+Beginner labs: give a hint for each challenge, and a "Stuck?" line naming the most likely mistake.
+Intermediate labs: keep hints short. Expert labs: delete this section and add a `solution.md` instead.
+
 ## Clean up
 
 {{CLEANUP}}

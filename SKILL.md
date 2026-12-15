@@ -24,17 +24,19 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 - Research the topic following `references/research-playbook.md`: official docs, quickstart, latest stable version and its release date, supported local-run options, known prerequisites.
 - Decide what the technology actually needs. Many topics need no cluster or containers at all (a CLI or library is enough).
 
-### Step 2: Present options and get confirmation
+### Step 2: Ask the level, then present options and get confirmation
 
-Present a short plan and ask the learner to confirm or change it. Use `ask_followup_question` (or equivalent) when available. Cover all of these, marking your recommended choice and why:
+**First, ask the learner's level** (Beginner, Intermediate or Expert) as its own question, plus one short question about the prerequisites they already know. Follow `references/learner-levels.md`. The level changes how many labs you build, how much you explain and how hard the challenges are, so do not guess it.
+
+Then present a short plan and ask the learner to confirm or change it. Use `ask_followup_question` (or equivalent) when available. Cover all of these, marking your recommended choice and why:
 
 | Decision | Offer |
 |---|---|
-| Level | Beginner / Intermediate / Advanced |
+| Level | The level already chosen, shown so it can be corrected |
 | Runtime | Only options that fit the tech and are detected locally, for example: none (CLI/library only), Podman or Docker Compose, Kind, Minikube, existing cluster. Recommend the lightest one that works. |
 | Install | Install locally now, or generate files only and let the learner run them |
 | Language / SDK | Only if several are supported |
-| Lab outline | 4 to 6 lab titles with one line each |
+| Lab outline | Lab titles with one line each. Count and depth follow the level |
 | Location | Directory name, default `learning-<tech>/` |
 
 Wait for the answer. Apply their changes, then continue. See `references/infra-playbook.md` for how to choose the recommended runtime.
@@ -59,7 +61,7 @@ Wait for the answer. Apply their changes, then continue. See `references/infra-p
 
 ### Step 6: Build progressive labs
 
-Create `examples/NN_topic/` from `templates/example/`. Follow `references/example-design.md`: each lab has a goal, a diagram, a `run.sh`, expected output captured from a real run, and a "Try this" challenge. Each lab builds on the previous one.
+Create `examples/NN_topic/` from `templates/example/`. Follow `references/example-design.md`: each lab has a goal, a diagram, a `run.sh`, expected output captured from a real run, and a "Try this" challenge. Each lab builds on the previous one. Shape the labs to the learner's level using `references/learner-levels.md`.
 
 ### Step 7: Docs and dashboard
 
@@ -84,6 +86,7 @@ Create `examples/NN_topic/` from `templates/example/`. Follow `references/exampl
 |---|---|
 | `references/research-playbook.md` | Source priority, version pinning, recording sources |
 | `references/infra-playbook.md` | Choosing and configuring Podman/Docker/Kind/Minikube |
+| `references/learner-levels.md` | Asking the level and adapting labs, docs and challenges to it |
 | `references/example-design.md` | Lab structure and curriculum rules |
 | `references/security-checklist.md` | Mandatory security rules for generated content |
 | `references/templates-guide.md` | Every template file and placeholder |

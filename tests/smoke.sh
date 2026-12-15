@@ -26,6 +26,12 @@ for ref in $(grep -oE 'references/[a-z-]+\.md' "$SKILL/SKILL.md" | sort -u); do
   [ -f "$SKILL/$ref" ] || { echo "missing $ref"; exit 1; }
 done
 
+step "SKILL.md asks the learner's level and references the levels playbook"
+grep -q 'ask the learner.s level' "$SKILL/SKILL.md"
+grep -q 'Beginner, Intermediate or Expert' "$SKILL/SKILL.md"
+grep -q 'references/learner-levels.md' "$SKILL/SKILL.md"
+for lvl in Beginner Intermediate Expert; do grep -q "$lvl" "$SKILL/references/learner-levels.md"; done
+
 step "assemble a sample learning repo from templates"
 mkdir -p "$LAB/examples/01_demo" "$LAB/infra" "$LAB/ui"
 cp -R "$SKILL/templates/repo-skeleton/." "$LAB/"
