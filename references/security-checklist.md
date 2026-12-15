@@ -2,6 +2,12 @@
 
 Apply to every file you generate. `scripts/validate.sh` enforces the machine-checkable items.
 
+## Company policy and managed devices
+
+- Always tell the learner that on a work laptop they must follow their company's policy on which tools may be installed (Podman, Docker, kind, minikube, Kubernetes access, language runtimes). Ask before installing or pulling anything. If it is not approved, do not install it and offer an alternative.
+- Never suggest ways around device restrictions, proxies, endpoint protection or policy controls.
+- The generated learning repo README must carry the disclaimer (it is in the skeleton) and `scripts/validate.sh` checks for it.
+
 ## Network
 
 - Bind every published port to `127.0.0.1`, for example `127.0.0.1:8080:8080`. Never `0.0.0.0` and never an unqualified `8080:8080`.

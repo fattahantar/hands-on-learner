@@ -4,6 +4,8 @@ An agent skill that turns any technology into a hands-on learning lab. You say w
 
 Works with **IBM Bob**, **Claude Code**, **Codex** and **Hermes Agent**.
 
+> **Disclaimer: work laptops and company policy.** Labs may need tools such as Podman, Docker, kind, minikube, Kubernetes access or a Python toolchain, and may download images and packages. If you use a work-issued or managed device, check your company's policies first and get approval where required. Install only tools your organization permits. If a tool is not allowed, use a different runtime (for example a personal machine, a sandbox or cloud environment you are approved to use) or ask for "files only" and read the labs without running them. You are responsible for compliance. The authors give no warranty (see [LICENSE](LICENSE)).
+
 ## How it works
 
 ```mermaid

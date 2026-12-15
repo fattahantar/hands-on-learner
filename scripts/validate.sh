@@ -116,6 +116,10 @@ if grep -qlE '\*\*Confidence:\*\* (Unverified|Partial)' $banner_files 2>/dev/nul
     && pass "unverified material is marked" || fail "Confidence is Unverified/Partial but nothing is marked UNVERIFIED"
 fi
 
+# 8d. Company-policy disclaimer in the root README.
+grep -qiE 'Disclaimer: work laptops and company polic' "$ROOT/README.md" 2>/dev/null \
+  && pass "company-policy disclaimer present" || fail "README.md lacks the work-laptop / company-policy disclaimer"
+
 # 9. Broken relative Markdown links.
 broken=""
 while IFS= read -r md; do

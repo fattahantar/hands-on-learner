@@ -20,6 +20,10 @@ flowchart TD
     I -- neither --> L[Recommend kind. Offer to install it]
 ```
 
+## Check policy before you choose
+
+Work-issued laptops often restrict container runtimes, local clusters and package installs. Ask whether this is a managed device and whether the runtime is approved before recommending anything that needs installing. Prefer what is already installed and approved. If nothing suitable is allowed, offer "files only" (the learner reads the labs), a personal or sandbox environment they are permitted to use, or a concepts-only path. Never work around restrictions. See operating rule 9 in `SKILL.md`.
+
 ## Options and trade-offs
 
 | Option | Best for | Cost |

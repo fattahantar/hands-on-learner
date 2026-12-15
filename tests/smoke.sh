@@ -37,6 +37,11 @@ grep -q 'references/research-fallback.md' "$SKILL/SKILL.md"
 grep -q 'Never crash on missing research' "$SKILL/SKILL.md"
 for word in Verified Partial Unverified 'No usable sources' 'version banner'; do grep -q "$word" "$SKILL/references/research-fallback.md"; done
 
+step "company-policy rule and disclaimers exist"
+grep -q 'Company policy comes first' "$SKILL/SKILL.md"
+grep -q 'Disclaimer: work laptops and company policy' "$SKILL/README.md"
+grep -q 'Disclaimer: work laptops and company policy' "$SKILL/templates/repo-skeleton/README.md"
+
 step "assemble a sample learning repo from templates"
 mkdir -p "$LAB/examples/01_demo" "$LAB/infra" "$LAB/ui"
 cp -R "$SKILL/templates/repo-skeleton/." "$LAB/"
@@ -109,6 +114,12 @@ if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "Unverifi
 printf '\nUNVERIFIED: flag --x was not confirmed.\n' >> "$LAB/docs/SOURCES.md"
 bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null
 sed -i.bak 's/\*\*Confidence:\*\* Unverified/**Confidence:** Verified/' "$LAB/docs/00_architecture.md" && rm -f "$LAB/docs/00_architecture.md.bak"
+
+step "validator rejects a generated README without the disclaimer"
+cp "$LAB/README.md" "$WORK/README.bak"
+sed -i.bak '/Disclaimer: work laptops/d' "$LAB/README.md" && rm -f "$LAB/README.md.bak"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "validator should require the disclaimer"; exit 1; fi
+cp "$WORK/README.bak" "$LAB/README.md"
 
 step "dashboard: build.py produces content.json"
 python3 "$LAB/ui/build.py"

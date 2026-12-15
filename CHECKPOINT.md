@@ -33,6 +33,8 @@ Last updated: 2026-12-15. Use this file to resume work. Delete it or move it out
 
 - Research failures never stop the run: fallback ladder, learner alternatives, and a version banner (`Verified`, `Partial`, `Unverified`) on every page, enforced by `scripts/validate.sh` (`references/research-fallback.md`).
 
+- Company-policy disclaimer: in this README, in the generated-repo README skeleton, and as operating rule 9 (ask whether the device is a work laptop and the tool is approved, never bypass restrictions). Enforced by `scripts/validate.sh`.
+
 ## Not done / not verified
 
 - ShellCheck has not been run (not installed locally). CI will be its first run, so expect possible findings.

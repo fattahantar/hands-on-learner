@@ -17,6 +17,7 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 6. **Secure by default.** Read `references/security-checklist.md` before writing any infra, script or UI file.
 7. **Python always runs in a virtualenv.** When the labs use Python (no containers or cluster, or Python alongside them), create a project `.venv`, install pinned packages from `requirements.txt` into it only, and run every lab through it. Never `pip install` globally, with `--user`, with `sudo`, or with `--break-system-packages`. See `references/python-venv.md`.
 8. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
+9. **Company policy comes first.** Before suggesting or running any install (Podman, Docker, kind, minikube, kubectl, helm, language toolchains, browser assets) or pulling images, say once that on a work-issued or managed laptop the learner must follow their company's policy on which tools may be installed. Ask whether the machine is a work device and whether the tool is approved. If the learner is unsure or says it is not allowed, do not install it. Offer alternatives: "files only", a runtime that is already installed and approved, a personal or sandbox environment, or concepts only. Never try to bypass restrictions (no proxies, no policy workarounds, no `sudo`).
 
 ## Workflow
 
@@ -38,7 +39,7 @@ Then present a short plan and ask the learner to confirm or change it. Use `ask_
 | Target version and research mode | The version the labs target, the check date, and Verified, Partial or Unverified. If research was limited, say what is missing and offer the alternatives from `references/research-fallback.md` |
 | Level | The level already chosen, shown so it can be corrected |
 | Runtime | Only options that fit the tech and are detected locally, for example: none (CLI/library only), Podman or Docker Compose, Kind, Minikube, existing cluster. Recommend the lightest one that works. |
-| Install | Install locally now, or generate files only and let the learner run them |
+| Install | Install locally now, or generate files only and let the learner run them. State the company-policy reminder here (rule 9) and ask whether the tools are approved on this machine |
 | Language / SDK | Only if several are supported |
 | Lab outline | Lab titles with one line each. Count and depth follow the level |
 | Location | Directory name, default `learning-<tech>/` |

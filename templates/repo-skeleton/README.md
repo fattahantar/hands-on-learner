@@ -7,6 +7,10 @@
 
 This is a hands-on learning repository for **{{TECH_NAME}}** (version `{{TECH_VERSION}}`), generated with the [hands-on-learner](https://github.com/fattahantar/hands-on-learner) skill. Level: **{{LEVEL}}**. Runtime: **{{RUNTIME}}**.
 
+## Before you start
+
+> **Disclaimer: work laptops and company policy.** These labs may need {{TOOLS_NEEDED}}, and they download container images and packages. If you are on a work-issued or managed device, check your company's policies first and get approval where required. Install only tools your organization permits. If a tool is not allowed, use a machine or sandbox you are approved to use, or read the labs without running them. You are responsible for compliance. Nothing here is installed unless you run it yourself.
+
 ## Prerequisites
 
 | Tool | Version | Why |
