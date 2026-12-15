@@ -40,6 +40,7 @@ examples/NN_name/
 - Comments in code explain why, not what.
 - Commands are copy-paste safe. No placeholders that the learner must guess.
 - Use the pinned versions from `docs/SOURCES.md`.
+- Python labs run through the project `.venv` created by `infra/setup.sh`. Never tell the learner to install packages globally.
 - `run.sh` must fail loudly (`set -euo pipefail`) and check its prerequisites.
 - Keep each lab runnable on its own after the infra is up.
 - Use simple language. Define a term the first time it appears.

@@ -8,6 +8,7 @@ CLUSTER_NAME="{{CLUSTER_NAME}}"
 TIMEOUT_SECONDS=300
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
 cd "$HERE"
 
 need() {
@@ -19,6 +20,10 @@ need() {
 
 missing=0
 need curl "Install curl from your package manager."
+# Python labs: a requirements.txt at the repo root means the labs need a virtualenv.
+if [ -f "$ROOT/requirements.txt" ]; then
+  need python3 "Install Python 3.9 or newer, including the venv module."
+fi
 
 COMPOSE=""
 CONTAINER_CLI=""
@@ -81,6 +86,13 @@ case "$MODE" in
     exit 1
     ;;
 esac
+
+# Python labs always run inside a project virtualenv. Nothing is installed globally.
+if [ -f "$ROOT/requirements.txt" ]; then
+  [ -x "$ROOT/.venv/bin/python" ] || python3 -m venv "$ROOT/.venv"
+  "$ROOT/.venv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$ROOT/requirements.txt"
+  echo "Python virtualenv ready: .venv (activate with: source .venv/bin/activate)"
+fi
 
 echo "Environment ready."
 echo "{{SERVICE_URLS_HINT}}"

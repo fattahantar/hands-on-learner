@@ -1,0 +1,4 @@
+# Python dependencies for the labs. Installed ONLY into the project virtualenv (.venv)
+# by infra/setup.sh. Pin every package with == to a version verified in research.
+# Example:
+# requests==2.32.3

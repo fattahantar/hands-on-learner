@@ -27,6 +27,7 @@ Apply to every file you generate. `scripts/validate.sh` enforces the machine-che
 ## Dependencies
 
 - Pin versions. Do not recommend end-of-life or abandoned projects.
+- Python packages are installed only into the project `.venv`, pinned with `==`. Never `sudo pip`, `pip install --user` or `--break-system-packages`.
 - Third-party browser assets are downloaded by a script with a pinned version and an integrity check, never loaded from a CDN at runtime.
 
 ## Shell scripts

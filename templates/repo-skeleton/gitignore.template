@@ -4,6 +4,9 @@
 *.key
 kubeconfig*
 
+# Python virtualenv
+.venv/
+
 # Dashboard build output and downloaded third-party assets
 ui/content.json
 ui/vendor/*.js

@@ -14,7 +14,8 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 3. **Ground everything in sources.** Use official docs, release notes and upstream repos, plus any links the user gives you. Record each source in `docs/SOURCES.md` with version and date. If you cannot verify a command, API field or version, mark it `UNVERIFIED` in the docs. Never invent flags or values.
 4. **Verify before claiming.** A lab is "working" only if you ran it and captured the real output. If you could not run something, say so plainly in the final summary.
 5. **Secure by default.** Read `references/security-checklist.md` before writing any infra, script or UI file.
-6. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
+6. **Python always runs in a virtualenv.** When the labs use Python (no containers or cluster, or Python alongside them), create a project `.venv`, install pinned packages from `requirements.txt` into it only, and run every lab through it. Never `pip install` globally, with `--user`, with `sudo`, or with `--break-system-packages`. See `references/python-venv.md`.
+7. **Minimal footprint.** Create files only inside the learning repo. Tell the user before touching anything outside it (global installs, kube contexts, system packages).
 
 ## Workflow
 
@@ -58,6 +59,7 @@ Wait for the answer. Apply their changes, then continue. See `references/infra-p
 - Pin image tags and chart versions to what you verified in research.
 - If asked to install now: run prerequisite checks, run `infra/setup.sh`, wait for health, and capture the output. If it fails, diagnose and fix, or report clearly.
 - Always provide `infra/teardown.sh`.
+- If the runtime is "none" and the labs are Python code, still generate `infra/setup.sh` and `infra/teardown.sh`. Setup creates `.venv` and installs `requirements.txt`. Follow `references/python-venv.md`.
 
 ### Step 6: Build progressive labs
 
@@ -86,6 +88,7 @@ Create `examples/NN_topic/` from `templates/example/`. Follow `references/exampl
 |---|---|
 | `references/research-playbook.md` | Source priority, version pinning, recording sources |
 | `references/infra-playbook.md` | Choosing and configuring Podman/Docker/Kind/Minikube |
+| `references/python-venv.md` | Virtualenv rules for Python labs |
 | `references/learner-levels.md` | Asking the level and adapting labs, docs and challenges to it |
 | `references/example-design.md` | Lab structure and curriculum rules |
 | `references/security-checklist.md` | Mandatory security rules for generated content |

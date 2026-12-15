@@ -6,6 +6,7 @@ MODE="{{RUNTIME_MODE}}"
 CLUSTER_NAME="{{CLUSTER_NAME}}"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
 cd "$HERE"
 
 case "$MODE" in
@@ -31,4 +32,5 @@ case "$MODE" in
 esac
 
 rm -f .env
+rm -rf "$ROOT/.venv"
 echo "Teardown complete."

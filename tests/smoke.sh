@@ -66,6 +66,28 @@ printf 'host: 0.0.0.0\n' > "$LAB/bad.yaml"
 if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "should have failed"; exit 1; fi
 rm -f "$LAB/bad.yaml"
 
+step "Python labs: venv created by setup.sh, lab runs through it, teardown removes it"
+grep -q 'references/python-venv.md' "$SKILL/SKILL.md"
+printf '# no third-party packages needed\n' > "$LAB/requirements.txt"
+printf 'print("hello from venv")\n' > "$LAB/examples/01_demo/main.py"
+printf '#!/usr/bin/env bash\nset -euo pipefail\nHERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\nPY="$HERE/../../.venv/bin/python"\n[ -x "$PY" ] || { echo "no venv" >&2; exit 1; }\n"$PY" "$HERE/main.py"\n' > "$LAB/examples/01_demo/run.sh"
+chmod +x "$LAB/examples/01_demo/run.sh"
+if "$LAB/examples/01_demo/run.sh" >/dev/null 2>&1; then echo "run.sh must fail before setup"; exit 1; fi
+bash "$LAB/infra/setup.sh" >/dev/null
+[ -x "$LAB/.venv/bin/python" ]
+[ "$("$LAB/examples/01_demo/run.sh")" = "hello from venv" ]
+out="$(bash "$SKILL/scripts/validate.sh" "$LAB")"
+grep -q 'PASS  requirements.txt fully pinned' <<<"$out"
+printf 'requests\n' >> "$LAB/requirements.txt"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "validator should reject unpinned requirements"; exit 1; fi
+sed -i.bak '$d' "$LAB/requirements.txt" && rm -f "$LAB/requirements.txt.bak"
+printf 'pip install --user requests\n' > "$LAB/bad.md"
+if bash "$SKILL/scripts/validate.sh" "$LAB" >/dev/null 2>&1; then echo "validator should reject pip --user"; exit 1; fi
+rm -f "$LAB/bad.md"
+bash "$LAB/infra/teardown.sh" >/dev/null
+[ ! -e "$LAB/.venv" ]
+rm -f "$LAB/requirements.txt" "$LAB/examples/01_demo/main.py"
+
 step "dashboard: build.py produces content.json"
 python3 "$LAB/ui/build.py"
 python3 -c "import json,sys; d=json.load(open('$LAB/ui/content.json')); assert len(d['pages'])>=3, d"

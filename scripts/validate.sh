@@ -17,7 +17,7 @@ pass() { echo "PASS  $1"; }
 
 # Search text files, ignoring vendored/third-party and VCS content.
 search() {
-  grep -rIn --exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules \
+  grep -rIn --exclude-dir=.git --exclude-dir=.venv --exclude-dir=vendor --exclude-dir=node_modules \
     --exclude='content.json' -E "$1" "$ROOT" 2>/dev/null
 }
 
@@ -45,7 +45,7 @@ hits="$(search '0\.0\.0\.0' | grep -v 'validate.sh' || true)"
 [ -z "$hits" ] && pass "no 0.0.0.0 binds" || { fail "0.0.0.0 found:"; echo "$hits" | head -10; }
 
 hits=""
-for f in $(find "$ROOT" -type f \( -name 'compose*.y*ml' -o -name 'docker-compose*.y*ml' \) -not -path '*/.git/*' 2>/dev/null); do
+for f in $(find "$ROOT" -type f \( -name 'compose*.y*ml' -o -name 'docker-compose*.y*ml' \) -not -path '*/.git/*' -not -path '*/.venv/*' 2>/dev/null); do
   bad="$(grep -nE '^\s*-\s*"?[0-9]+:[0-9]+' "$f" | grep -v '127\.0\.0\.1' || true)"
   [ -n "$bad" ] && hits="$hits$f: $bad"$'\n'
 done
@@ -56,7 +56,7 @@ hits=""
 while IFS= read -r f; do
   bad="$(grep -nE '^\s*image:\s*\S+:latest\s*$|^\s*image:\s*[^:[:space:]]+\s*$' "$f" || true)"
   [ -n "$bad" ] && hits="$hits$f: $bad"$'\n'
-done < <(find "$ROOT" -type f \( -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*' -not -path '*/vendor/*')
+done < <(find "$ROOT" -type f \( -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*')
 [ -z "$hits" ] && pass "no unpinned container images" || { fail "unpinned images (latest or no tag):"; echo "$hits" | head -10; }
 
 # 6. Hardcoded secrets.
@@ -69,9 +69,29 @@ hits="$(search 'curl[^|]*\s(-k|--insecure)\b|verify\s*=\s*False|\|\s*(sudo\s+)?(
 [ -z "$hits" ] && pass "no disabled TLS verification or pipe-to-shell" || { fail "unsafe download or TLS pattern:"; echo "$hits" | head -10; }
 
 # 8. Shell scripts have strict mode.
-for s in $(find "$ROOT" -type f -name '*.sh' -not -path '*/.git/*' -not -path '*/vendor/*'); do
+for s in $(find "$ROOT" -type f -name '*.sh' -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*'); do
   grep -q 'set -[a-z]*e[a-z]*u\|set -euo pipefail' "$s" || fail "script lacks 'set -euo pipefail': ${s#$ROOT/}"
 done
+
+# 8b. Python must run in a virtualenv: no global, user or system-wide installs.
+hits="$(search '(sudo\s+(-H\s+)?pip3?\s+install|pip3?\s+install\s+(.*\s)?--user|--break-system-packages)' | grep -v 'validate.sh' | grep -v 'references/' || true)"
+[ -z "$hits" ] && pass "no global/user/system pip installs" || { fail "pip install outside a virtualenv:"; echo "$hits" | head -10; }
+
+hits=""
+while IFS= read -r f; do
+  bad="$(grep -nE '(^|[[:space:];&|])(python3?\s+-m\s+)?pip3?\s+install' "$f" | grep -vE '\.venv|\$VENV|\$PY|\$\{?ROOT' || true)"
+  [ -n "$bad" ] && hits="$hits${f#$ROOT/}: $bad"$'\n'
+done < <(find "$ROOT" -type f -name '*.sh' -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*')
+[ -z "$hits" ] && pass "scripts install Python packages only via the venv" || { fail "script runs pip outside the venv:"; echo "$hits" | head -10; }
+
+pyfiles="$(find "$ROOT/examples" -type f -name '*.py' 2>/dev/null | head -1)"
+if [ -n "$pyfiles" ]; then
+  [ -f "$ROOT/requirements.txt" ] && pass "Python labs have requirements.txt" || fail "Python labs found but requirements.txt is missing"
+  grep -q '\.venv' "$ROOT/.gitignore" 2>/dev/null && pass ".venv is git-ignored" || fail ".gitignore does not list .venv/"
+  grep -qs 'venv' "$ROOT/infra/setup.sh" && pass "setup.sh creates the virtualenv" || fail "infra/setup.sh does not create a virtualenv"
+  unpinned="$(grep -vE '^\s*(#|$)' "$ROOT/requirements.txt" 2>/dev/null | grep -vE '==' || true)"
+  [ -z "$unpinned" ] && pass "requirements.txt fully pinned" || { fail "unpinned requirements:"; echo "$unpinned" | head -5; }
+fi
 
 # 9. Broken relative Markdown links.
 broken=""
@@ -82,7 +102,7 @@ while IFS= read -r md; do
     case "$target" in ""|http*|mailto:*|\#*) continue ;; esac
     [ -e "$dir/$target" ] || broken="$broken${md#$ROOT/} -> $link"$'\n'
   done < <(grep -oE '\]\([^)]+\)' "$md" | sed -E 's/^\]\((.*)\)$/\1/' | awk '{print $1}')
-done < <(find "$ROOT" -type f -name '*.md' -not -path '*/.git/*' -not -path '*/vendor/*')
+done < <(find "$ROOT" -type f -name '*.md' -not -path '*/.git/*' -not -path '*/.venv/*' -not -path '*/vendor/*')
 [ -z "$broken" ] && pass "no broken relative links" || { fail "broken relative links:"; echo "$broken" | head -10; }
 
 # 10. Directories that need explanations have a README.

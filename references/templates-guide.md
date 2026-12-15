@@ -13,6 +13,7 @@ All templates live in `templates/`. Copy them into the learning repo, replace ev
 | `templates/infra/*` (including `.env.example`) | `infra/` |
 | `templates/example/*` | `examples/NN_name/` (once per lab) |
 | `templates/ui/*` | `ui/` |
+| `templates/python/requirements.txt` | `requirements.txt` (only when labs use Python) |
 
 Make `*.sh` files executable after copying.
 

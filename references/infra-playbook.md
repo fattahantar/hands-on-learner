@@ -7,7 +7,7 @@ Choose the lightest runtime that still teaches the real concepts. Always confirm
 ```mermaid
 flowchart TD
     A[What does the tech need?] --> B{Library or CLI only?}
-    B -- yes --> C[No containers. Use a virtualenv or local install]
+    B -- yes --> C[No containers. Python: project .venv. Other languages: local toolchain]
     B -- no --> D{Single service or small stack?}
     D -- yes --> E{Podman or Docker detected?}
     E -- yes --> F[Compose file]
@@ -24,7 +24,7 @@ flowchart TD
 
 | Option | Best for | Cost |
 |---|---|---|
-| None (local CLI or library) | Libraries, CLIs, protocols | Needs language toolchain |
+| None (local CLI or library) | Libraries, CLIs, protocols | Needs the language toolchain. Python labs always use a project virtualenv (see `python-venv.md`) |
 | Podman or Docker Compose | Databases, brokers, web services | Needs a container runtime |
 | kind | Kubernetes concepts, operators, multi-cluster labs | Needs Docker or Podman, more RAM |
 | minikube | Single-cluster Kubernetes with addons | Heavier than kind |
