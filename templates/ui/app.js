@@ -95,6 +95,46 @@
     }
   }
 
+  function pageLink(page, label, cls) {
+    const a = document.createElement("a");
+    a.className = "pager-link " + cls;
+    a.href = "#" + encodeURIComponent(page.path);
+    const dir = document.createElement("span");
+    dir.className = "pager-dir";
+    dir.textContent = label;
+    const title = document.createElement("span");
+    title.className = "pager-title";
+    title.textContent = page.title;
+    a.append(dir, title);
+    return a;
+  }
+
+  // Previous / Next links at the bottom of every page, in navigation order.
+  function addPager(index) {
+    const bar = document.createElement("div");
+    bar.className = "pager";
+    bar.setAttribute("role", "navigation");
+    bar.setAttribute("aria-label", "Page navigation");
+    if (index > 0) bar.appendChild(pageLink(pages[index - 1], "\u2190 Previous", "prev"));
+    if (index < pages.length - 1) bar.appendChild(pageLink(pages[index + 1], "Next \u2192", "next"));
+    contentEl.appendChild(bar);
+  }
+
+  function go(offset) {
+    const index = pages.indexOf(current) + offset;
+    if (current && index >= 0 && index < pages.length) {
+      location.hash = "#" + encodeURIComponent(pages[index].path);
+    }
+  }
+
+  function onKey(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+    if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+  }
+
   async function show(path) {
     const page = pages.find((p) => p.path === path) || pages[0];
     if (!page) { contentEl.textContent = "No pages found. Run: python3 ui/build.py"; return; }
@@ -109,6 +149,7 @@
     });
     addCopyButtons();
     await renderMermaid();
+    addPager(pages.indexOf(page));
     buildNav();
     navEl.classList.remove("open");
     window.scrollTo(0, 0);
@@ -150,6 +191,7 @@
     }
     const open = () => show(decodeURIComponent(location.hash.slice(1)));
     window.addEventListener("hashchange", open);
+    document.addEventListener("keydown", onKey);
     open();
   }
 
