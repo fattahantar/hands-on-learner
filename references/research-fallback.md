@@ -30,7 +30,7 @@ A failed search, a timeout, a 404, a rate limit, a blocked tool or a missing MCP
 
 ## No usable sources
 
-Do not guess silently. Ask the learner with `ask_followup_question` (or plain chat) and offer these options, recommending the first that fits:
+Do not guess silently. Ask the learner with your agent's question tool (or plain chat) and offer these options, recommending the first that fits:
 
 | Option | When it fits |
 |---|---|

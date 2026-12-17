@@ -30,4 +30,4 @@ Thanks for helping improve `hands-on-learner`.
 
 ## Reporting issues
 
-Please include your agent (Bob or Claude Code), the technology you asked to learn, and the step where the skill went wrong.
+Please include your agent (for example Claude Code, Codex, Hermes or Bob), the technology you asked to learn, and the step where the skill went wrong.

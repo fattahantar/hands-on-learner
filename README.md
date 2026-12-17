@@ -2,7 +2,7 @@
 
 An agent skill that turns any technology into a hands-on learning lab. You say what you want to learn. The agent researches the official docs, **proposes options for you to confirm**, then builds a repository with runnable labs, optional local infrastructure, documentation with diagrams, and a local learning dashboard.
 
-Works with **IBM Bob**, **Claude Code**, **Codex** and **Hermes Agent**.
+Works with **Claude Code**, **Codex**, **Hermes Agent** and **Bob**.
 
 > **Disclaimer: work laptops and company policy.** Labs may need tools such as Podman, Docker, kind, minikube, Kubernetes access or a Python toolchain, and may download images and packages. If you use a work-issued or managed device, check your company's policies first and get approval where required. Install only tools your organization permits. If a tool is not allowed, use a different runtime (for example a personal machine, a sandbox or cloud environment you are approved to use) or ask for "files only" and read the labs without running them. You are responsible for compliance. The authors give no warranty (see [LICENSE](LICENSE)).
 
@@ -113,7 +113,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Status
 
-Iteration 1. The skill and templates are complete and covered by a smoke test. End-to-end runs against real technologies, and findings will feed back into the playbooks.
+**v0.1.0, early release.** The skill, templates, dashboard and validator are complete and covered by a smoke test and CI. Not yet verified:
+
+- end-to-end runs against real technologies (first target: k8gb),
+- the Compose and kind setup scripts against a live runtime,
+- behaviour inside Codex and Hermes (install paths come from their docs),
+- the research fallback with web access blocked.
+
+Findings from real runs will feed back into the playbooks. See the [changelog](CHANGELOG.md).
 
 ## License
 

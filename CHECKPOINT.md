@@ -49,7 +49,7 @@ Last updated: 2026-12-15. Use this file to resume work. Delete it or move it out
 
 - **This repo uses the SHA-256 object format** (`git rev-parse --show-object-format` prints `sha256`, commit IDs are 64 characters). The remote is SHA-256 too, and its format cannot be changed. Do not recreate the repo with plain `git init` and force-push. Do not convert it to SHA-1, because GitHub then rejects pushes with "the receiving end does not support this repository's hash algorithm".
 - **Keep `actions/checkout` at v6.1.0 or newer (currently v7).** v4 and v5 cannot fetch a SHA-256 repo and fail with "couldn't find remote ref". Do not downgrade it.
-- Commit as `Fattah Antar <fattah.antar@outlook.com>`. The local git config is set. Commits `c19e6e4` and `15f3869` carry the older address `abdelfattah.antar@ibm.com`.
+- Commit as `Fattah Antar <fattah.antar@outlook.com>`. The local git config is set.
 - Local backups of the old `.git` folders sit next to the repo: `hands-on-learner.git-sha256-backup` and `hands-on-learner.git-sha1-backup`. Both can be deleted.
 - The tag `checkpoint-2026-12-15` is local only. Push it with `git push origin checkpoint-2026-12-15` if you want it on GitHub.
 - ShellCheck runs on the real scripts only. Templates with `{{TOKEN}}` text cannot be parsed raw, so `tests/smoke.sh` checks them after filling in sample values.

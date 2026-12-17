@@ -4,7 +4,7 @@ The level decides what you build, so settle it before outlining labs. Three leve
 
 ## Asking
 
-Ask the level as its own question, before the lab outline. Use `ask_followup_question` (or equivalent) with the three levels as options. Give each a one-line description from the table below, so the learner can pick without guessing. Do not infer the level from how the request is worded.
+Ask the level as its own question, before the lab outline. Use your agent's question tool (or plain chat) with the three levels as options. Give each a one-line description from the table below, so the learner can pick without guessing. Do not infer the level from how the request is worded.
 
 Then ask one short follow-up about prior knowledge, tailored to the topic. Name the two or three prerequisite skills this technology builds on. Examples: "Have you used Kubernetes before?", "Do you know what DNS records are?" A learner who calls themselves Intermediate but lacks a key prerequisite should get a short "Lab 00: prerequisites" lab, not a different level.
 

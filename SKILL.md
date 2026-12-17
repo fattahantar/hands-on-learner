@@ -32,7 +32,7 @@ Turn any technology into a verified, hands-on learning lab. The learner stays in
 
 **First, ask the learner's level** (Beginner, Intermediate or Expert) as its own question, plus one short question about the prerequisites they already know. Follow `references/learner-levels.md`. The level changes how many labs you build, how much you explain and how hard the challenges are, so do not guess it.
 
-Then present a short plan and ask the learner to confirm or change it. Use `ask_followup_question` (or equivalent) when available. Cover all of these, marking your recommended choice and why:
+Then present a short plan and ask the learner to confirm or change it. Use your agent's question tool when available. Cover all of these, marking your recommended choice and why:
 
 | Decision | Offer |
 |---|---|

@@ -10,8 +10,6 @@ Goal: every claim in the learning repo can be traced to a source you actually re
 4. Official container registry or Helm chart repository for exact tags.
 5. Reputable secondary sources (conference talks, vendor blogs) only to fill gaps. Mark them as secondary.
 
-For IBM products, use the available IBM documentation search tools before answering.
-
 ## What to collect
 
 - Latest stable version, its release date, and whether it is still maintained (recent commits or releases).

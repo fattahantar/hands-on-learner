@@ -18,7 +18,7 @@ Apply to every file you generate. `scripts/validate.sh` enforces the machine-che
 ## Containers
 
 - Pin image tags or digests. Never `latest`.
-- Prefer images from `registry.redhat.io` or other trusted publishers (the project itself, a major vendor). If the upstream project only publishes elsewhere, say so in the plan and let the learner confirm.
+- Prefer images from trusted publishers (the project itself, its official registry, a major vendor). If the upstream project only publishes elsewhere, say so in the plan and let the learner confirm.
 - Run as non-root where the image supports it (`user:`, `securityContext.runAsNonRoot: true`).
 - Drop capabilities (`cap_drop: [ALL]`) and add back only what is needed. Use a read-only root filesystem when practical.
 - Never use `privileged: true` unless the technology cannot work without it. If so, explain why in `infra/README.md`.
