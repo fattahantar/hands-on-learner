@@ -81,16 +81,33 @@ learning-<tech>/
 ├── README.md              # curriculum, prerequisites, quickstart
 ├── docs/                  # architecture, cheatsheet, SOURCES.md
 ├── infra/                 # compose.yaml or kind config, setup.sh, teardown.sh
-├── examples/NN_topic/     # README.md, run.sh, verify.sh per lab
+├── examples/
+│   ├── B01_hello/         # B = Beginner:     README.md, run.sh, verify.sh per lab
+│   ├── B02_concepts/
+│   ├── I01_realistic/     # I = Intermediate
+│   └── E01_internals/     # E = Expert
 ├── tests/                 # smoke.sh runs every lab's verify.sh
 └── ui/                    # local dashboard (Markdown, Mermaid, progress, service status)
 ```
+
+Lab folders start with their level (`B`, `I` or `E`) and a number that restarts at 01 for each level. The dashboard lists Beginner labs first, then Intermediate, then Expert.
 
 Open the dashboard:
 
 ```bash
 ./ui/fetch-vendor.sh && python3 ui/build.py && python3 ui/serve.py
 ```
+
+## Add more labs later
+
+A learning repo is not fixed. Ask for more at any time:
+
+- "Add intermediate labs to my k8gb repo."
+- "I finished the beginner labs. What next?"
+- "Add two labs about failover and security."
+- "I want beginner to intermediate for Temporal." (a bridge: Beginner labs, then Intermediate labs that build on them)
+
+The agent reads the existing repo, checks that the documented version is still current, proposes the new labs and waits for your confirmation. It then adds them as `I01`, `I02`, ... next to the existing ones, reuses your infrastructure, and updates the README curriculum and dashboard. Existing labs are never renumbered or deleted. See [`references/extend-labs.md`](references/extend-labs.md).
 
 ## Repository contents
 
@@ -99,7 +116,8 @@ Open the dashboard:
 | [`SKILL.md`](SKILL.md) | The agent protocol (kept short) |
 | [`references/`](references/) | Playbooks loaded on demand: research, infra, learner levels, lab design, security, templates |
 | [`templates/`](templates/) | Files the agent copies and fills in |
-| [`scripts/validate.sh`](scripts/validate.sh) | Checks a generated repo (placeholders, binds, pins, secrets, links) |
+| [`scripts/validate.sh`](scripts/validate.sh) | Checks a generated repo (placeholders, binds, pins, secrets, lab naming, links) |
+| [`scripts/new-lab.sh`](scripts/new-lab.sh) | Creates the next lab folder for a level (`B`, `I` or `E`) from the lab template |
 | [`tests/smoke.sh`](tests/smoke.sh) | Tests the skill itself |
 | [`install.sh`](install.sh) | Installer for Bob, Claude Code, Codex and Hermes |
 

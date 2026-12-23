@@ -44,6 +44,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def _serve(self, send_body):
         path = self.path.split("?", 1)[0]
+        if path == "/favicon.ico":
+            # Browsers ask for this on their own. Answer "no icon" instead of logging a 404.
+            self.send_response(204)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         entry = ALLOWED.get(path)
         if entry is None:
             self.send_error(404)

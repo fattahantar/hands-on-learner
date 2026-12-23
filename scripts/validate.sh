@@ -27,10 +27,12 @@ for f in README.md .gitignore docs/00_architecture.md docs/01_cheatsheet.md docs
 done
 ls -d "$ROOT"/examples/*/ >/dev/null 2>&1 && pass "has at least one lab" || fail "no labs in examples/"
 
-# 2. Every lab has README.md and run.sh.
+# 2. Every lab has a level-prefixed name, README.md and run.sh, and is listed in the root README.
 for lab in "$ROOT"/examples/*/; do
   [ -d "$lab" ] || continue
   name="$(basename "$lab")"
+  [[ "$name" =~ ^[BIE][0-9]{2}_[a-z0-9_]+$ ]] || fail "lab $name: name must look like B01_topic, I01_topic or E01_topic (B=Beginner, I=Intermediate, E=Expert)"
+  grep -qF "examples/$name/" "$ROOT/README.md" 2>/dev/null || fail "lab $name: not listed in the README.md curriculum"
   [ -f "$lab/README.md" ] || fail "lab $name: missing README.md"
   [ -f "$lab/run.sh" ] || fail "lab $name: missing run.sh"
   [ -f "$lab/run.sh" ] && [ ! -x "$lab/run.sh" ] && fail "lab $name: run.sh not executable"

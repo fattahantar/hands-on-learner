@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lab {{LAB_NUMBER}}: {{LAB_TITLE}}
+# Lab {{LAB_ID}}: {{LAB_TITLE}}
 # Runs the lab and prints visible results.
 set -euo pipefail
 

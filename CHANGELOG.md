@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Level-prefixed lab names: `B01_topic` (Beginner), `I01_topic` (Intermediate), `E01_topic` (Expert). Numbers restart at 01 for each level.
+- `scripts/new-lab.sh <repo> <B|I|E> <slug>` creates the next lab folder for a level from the lab template.
+- `references/extend-labs.md`: how to add more labs, or a higher level, to an existing learning repo (read the repo, re-check the version, propose and confirm, build, update README and dashboard, validate). Includes a "beginner to intermediate" bridge.
+- The dashboard groups labs by level (Beginner, Intermediate, Expert) with level headings.
+- Lab design rule: link every file a lab uses with a relative Markdown link, so the dashboard can show it.
+- `scripts/validate.sh` checks lab folder names and that every lab is listed in the README curriculum.
+
+### Fixed
+
+- Dashboard: clicking a link to a non-Markdown file (for example `router-values.yaml` or `env.sh`) returned `404 Not Found`. `build.py` now embeds the files that pages link to, and the dashboard opens them in a read-only viewer with a copy button and a back link. Links it cannot show (missing, a folder, `.env`, outside the repo, unsupported type) render as plain text instead of a broken link.
+- Dashboard server: the browser's automatic `/favicon.ico` request no longer logs a 404.
+
+### Changed
+
+- The lab template placeholder `LAB_NUMBER` is now `LAB_ID` (for example `B01`), and the lab README shows its level. The root README curriculum table has a Level column.
+- Labs that use the old `01_topic` names fail validation. Rename them to `B01_topic` and update the README links.
+
 ## [0.1.0] - 2026-12-17
 
 First release.

@@ -1,6 +1,6 @@
 ---
 name: hands-on-learner
-description: Use when the user wants to learn a new technology, framework, tool, database, API or architecture by doing. Researches official docs, proposes learning options for the user to confirm, scaffolds a learning repo, optionally installs the tech locally (Podman/Docker/Kind/Minikube), builds progressive runnable labs with READMEs and Mermaid diagrams, and generates a local learning dashboard.
+description: Use when the user wants to learn a new technology, framework, tool, database, API or architecture by doing, or asks to add more labs (for example intermediate or expert ones) to an existing learning repo. Researches official docs, proposes learning options for the user to confirm, scaffolds a learning repo, optionally installs the tech locally (Podman/Docker/Kind/Minikube), builds progressive runnable labs named by level (B01, I01, E01) with READMEs and Mermaid diagrams, and generates a local learning dashboard.
 ---
 
 # Hands-On Learner
@@ -41,7 +41,7 @@ Then present a short plan and ask the learner to confirm or change it. Use your 
 | Runtime | Only options that fit the tech and are detected locally, for example: none (CLI/library only), Podman or Docker Compose, Kind, Minikube, existing cluster. Recommend the lightest one that works. |
 | Install | Install locally now, or generate files only and let the learner run them. State the company-policy reminder here (rule 9) and ask whether the tools are approved on this machine |
 | Language / SDK | Only if several are supported |
-| Lab outline | Lab titles with one line each. Count and depth follow the level |
+| Lab outline | Lab ids and titles with one line each, for example `B01 Hello world`, `I01 Realistic setup`. Count and depth follow the level. If the learner wants a range such as Beginner to Intermediate, list both sets |
 | Location | Directory name, default `learning-<tech>/` |
 
 Wait for the answer. Apply their changes, then continue. See `references/infra-playbook.md` for how to choose the recommended runtime.
@@ -68,7 +68,7 @@ Wait for the answer. Apply their changes, then continue. See `references/infra-p
 
 ### Step 6: Build progressive labs
 
-Create `examples/NN_topic/` from `templates/example/`. Follow `references/example-design.md`: each lab has a goal, a diagram, a `run.sh`, expected output captured from a real run, and a "Try this" challenge. Each lab builds on the previous one. Shape the labs to the learner's level using `references/learner-levels.md`.
+Name every lab by level: `B01_topic` (Beginner), `I01_topic` (Intermediate), `E01_topic` (Expert), numbered from 01 within each level. Create each one with `scripts/new-lab.sh <repo> <B|I|E> <slug>`, which copies `templates/example/` and picks the next free number, then fill the remaining placeholders. Follow `references/example-design.md`: each lab has a goal, a diagram, a `run.sh`, expected output captured from a real run, and a "Try this" challenge. Each lab builds on the previous one. Shape the labs to the learner's level using `references/learner-levels.md`.
 
 ### Step 7: Docs and dashboard
 
@@ -85,7 +85,12 @@ Create `examples/NN_topic/` from `templates/example/`. Follow `references/exampl
   - what ran and what did not,
   - how to start the dashboard: `python3 ui/serve.py`,
   - how to tear everything down,
-  - the suggested first lab.
+  - the suggested first lab,
+  - that more labs can be added later, for example "add intermediate labs".
+
+### Adding labs later (existing learning repo)
+
+When the learner asks for more labs, a higher level, or a new topic in a repo that already exists, follow `references/extend-labs.md`. Read the repo first, ask only what is unclear, check the version is still valid, propose the new labs and wait for confirmation (rule 1 still applies), then build them with `scripts/new-lab.sh`, update the README curriculum, run `ui/build.py` and `scripts/validate.sh`. Never regenerate the repo, renumber or delete existing labs.
 
 ## Reference files (load only when needed)
 
@@ -96,6 +101,7 @@ Create `examples/NN_topic/` from `templates/example/`. Follow `references/exampl
 | `references/infra-playbook.md` | Choosing and configuring Podman/Docker/Kind/Minikube |
 | `references/python-venv.md` | Virtualenv rules for Python labs |
 | `references/learner-levels.md` | Asking the level and adapting labs, docs and challenges to it |
-| `references/example-design.md` | Lab structure and curriculum rules |
+| `references/example-design.md` | Lab structure, naming and curriculum rules |
+| `references/extend-labs.md` | Adding more labs, or a higher level, to an existing repo |
 | `references/security-checklist.md` | Mandatory security rules for generated content |
 | `references/templates-guide.md` | Every template file and placeholder |

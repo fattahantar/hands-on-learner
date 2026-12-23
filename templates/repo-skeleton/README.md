@@ -29,9 +29,11 @@ Replace this diagram with the real architecture. See [docs/00_architecture.md](d
 
 ## Curriculum
 
-| Lab | What you learn | Time |
-|---|---|---|
-| [01 {{LAB_TITLE}}](examples/01_{{LAB_SLUG}}/README.md) | {{LAB_GOAL}} | 10 min |
+Lab folders start with a level letter: **B** = Beginner, **I** = Intermediate, **E** = Expert. Work through them in order within a level. More labs can be added at any time (ask your agent).
+
+| Lab | Level | What you learn | Time |
+|---|---|---|---|
+| [{{LAB_ID}} {{LAB_TITLE}}](examples/{{LAB_ID}}_{{LAB_SLUG}}/README.md) | {{LEVEL_NAME}} | {{LAB_GOAL}} | 10 min |
 
 ## Quickstart
 
@@ -40,7 +42,7 @@ Replace this diagram with the real architecture. See [docs/00_architecture.md](d
 ./infra/setup.sh
 
 # 2. Run the first lab
-./examples/01_{{LAB_SLUG}}/run.sh
+./examples/{{LAB_ID}}_{{LAB_SLUG}}/run.sh
 
 # 3. Open the learning dashboard
 ./ui/fetch-vendor.sh && python3 ui/build.py && python3 ui/serve.py
@@ -58,7 +60,7 @@ When you are done:
 |---|---|
 | [docs/](docs/README.md) | Architecture, cheatsheet, sources |
 | [infra/](infra/README.md) | Local environment setup and teardown |
-| `examples/` | Numbered, progressive labs |
+| `examples/` | Labs named `B01_...`, `I01_...`, `E01_...` (level letter plus number) |
 | [tests/](tests/README.md) | Smoke tests |
 | [ui/](ui/README.md) | Local learning dashboard |
 

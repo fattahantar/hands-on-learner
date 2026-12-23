@@ -11,7 +11,7 @@ All templates live in `templates/`. Copy them into the learning repo, replace ev
 | `templates/repo-skeleton/docs/*` | `docs/` |
 | `templates/repo-skeleton/tests/*` | `tests/` |
 | `templates/infra/*` (including `.env.example`) | `infra/` |
-| `templates/example/*` | `examples/NN_name/` (once per lab) |
+| `templates/example/*` | `examples/B01_name/` (once per lab). Use `scripts/new-lab.sh`, which picks the next number for the level |
 | `templates/ui/*` | `ui/` |
 | `templates/python/requirements.txt` | `requirements.txt` (only when labs use Python) |
 
@@ -37,7 +37,8 @@ Make `*.sh` files executable after copying.
 | `HOST_PORT`, `CONTAINER_PORT`, `NODE_PORT` | Port numbers. Host ports are bound to 127.0.0.1 |
 | `DATA_PATH`, `HEALTH_CMD`, `HEALTH_URL` | Data directory, container health command, URL polled by `setup.sh` |
 | `SERVICE_URLS_HINT` | Text printed at the end of setup |
-| `LAB_NUMBER`, `LAB_TITLE`, `LAB_SLUG`, `LAB_GOAL` | Lab identity |
+| `LAB_ID`, `LEVEL_NAME` | Level letter plus number (`B01`, `I02`, `E01`) and the level name. `scripts/new-lab.sh` fills both. Fill them yourself only in the root README |
+| `LAB_TITLE`, `LAB_SLUG`, `LAB_GOAL` | Lab identity. The slug is lowercase letters, digits and underscores |
 | `MINUTES`, `PREREQUISITE_LABS` | Lab time and dependencies |
 | `STEP_ONE`, `STEP_TWO`, `STEP_DESCRIPTION`, `WHY`, `COMMAND`, `WHY_THIS_STEP` | Lab walkthrough content |
 | `REQUIRED_TOOL`, `VERIFY_COMMAND` | Used in `run.sh` and `verify.sh` |

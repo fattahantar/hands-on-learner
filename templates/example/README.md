@@ -1,10 +1,10 @@
-# Lab {{LAB_NUMBER}}: {{LAB_TITLE}}
+# Lab {{LAB_ID}}: {{LAB_TITLE}}
 
 > **Version:** {{TECH_NAME}} {{TECH_VERSION}} | **Checked:** {{DATE}} | **Confidence:** {{CONFIDENCE}} | Newer or older releases may differ. See [SOURCES](../../docs/SOURCES.md).
 
 **Goal:** {{LAB_GOAL}}
 
-**Time:** {{MINUTES}} minutes. **Needs:** {{PREREQUISITE_LABS}}
+**Level:** {{LEVEL_NAME}}. **Time:** {{MINUTES}} minutes. **Needs:** {{PREREQUISITE_LABS}}
 
 ## How it works
 

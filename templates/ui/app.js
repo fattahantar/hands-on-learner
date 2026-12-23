@@ -9,6 +9,7 @@
   const servicesEl = document.getElementById("services");
   const summaryEl = document.getElementById("progress-summary");
   let pages = [];
+  let files = [];
   let current = null;
 
   const progress = (() => {
@@ -25,12 +26,20 @@
   function buildNav() {
     navEl.replaceChildren();
     let lastGroup = null;
+    let lastLevel = null;
     pages.forEach((p) => {
       if (p.group !== lastGroup) {
         const h = document.createElement("h2");
         h.textContent = p.group;
         navEl.appendChild(h);
         lastGroup = p.group;
+        lastLevel = null;
+      }
+      if (p.level && p.level !== lastLevel) {
+        const h = document.createElement("h3");
+        h.textContent = p.level;
+        navEl.appendChild(h);
+        lastLevel = p.level;
       }
       const row = document.createElement("div");
       row.className = "item" + (current && current.path === p.path ? " active" : "");
@@ -135,7 +144,35 @@
     else if (e.key === "ArrowRight") go(1);
   }
 
+  // Read-only viewer for a file that a page links to (YAML, shell scripts, and so on).
+  // The text is set with textContent, so nothing in the file is ever interpreted as HTML.
+  function showFile(file) {
+    const parent = current || pages[0];
+    const title = document.createElement("h1");
+    title.textContent = file.path.split("/").pop();
+    const meta = document.createElement("p");
+    meta.className = "file-meta";
+    if (parent) {
+      const back = document.createElement("a");
+      back.href = "#" + encodeURIComponent(parent.path);
+      back.textContent = "\u2190 Back to " + parent.title;
+      meta.append(back, document.createTextNode(" \u00b7 "));
+    }
+    meta.append(document.createTextNode(file.path));
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.textContent = file.text;
+    pre.appendChild(code);
+    contentEl.replaceChildren(title, meta, pre);
+    addCopyButtons();
+    buildNav();
+    navEl.classList.remove("open");
+    window.scrollTo(0, 0);
+  }
+
   async function show(path) {
+    const file = files.find((f) => f.path === path);
+    if (file) { showFile(file); return; }
     const page = pages.find((p) => p.path === path) || pages[0];
     if (!page) { contentEl.textContent = "No pages found. Run: python3 ui/build.py"; return; }
     current = page;
@@ -144,8 +181,18 @@
     contentEl.querySelectorAll("a[href]").forEach((a) => {
       const href = a.getAttribute("href");
       if (/^https?:\/\//i.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; return; }
-      const target = resolveRel(page.path, decodeURIComponent(href));
-      if (pages.some((p) => p.path === target)) a.setAttribute("href", "#" + encodeURIComponent(target));
+      if (href.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+      let target;
+      try { target = resolveRel(page.path, decodeURIComponent(href)); } catch (e) { target = ""; }
+      if (pages.some((p) => p.path === target) || files.some((f) => f.path === target)) {
+        a.setAttribute("href", "#" + encodeURIComponent(target));
+      } else {
+        // Not something the dashboard can show. A normal link would request it from the
+        // server and get a 404, so show it as plain text instead.
+        a.removeAttribute("href");
+        a.classList.add("unavailable");
+        a.title = "Not shown in the dashboard. Open it from the repository.";
+      }
     });
     addCopyButtons();
     await renderMermaid();
@@ -184,6 +231,7 @@
       if (!res.ok) throw new Error("content.json missing");
       const data = await res.json();
       pages = data.pages || [];
+      files = data.files || [];
       checkServices(data.services || []);
     } catch (e) {
       contentEl.textContent = "Could not load content.json. Run: python3 ui/build.py";
